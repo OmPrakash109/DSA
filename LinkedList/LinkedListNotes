@@ -1,0 +1,164 @@
+Array - stores multiple but same type of data, have fixed size, stores data in contiguous memory locations - fast search/retrieval - O(1)
+ArrayList - stores multiple but same type of data, have dynamic size, stores data in contiguous memory locations - fast retrieval - O(1)
+LinkedList - stores multiple by same type of data, have dynamic size - stores data in non-contiguous memory locations - fast insertion and deletion at start and end - O(1)
+Also LinkedList is Memory Efficient as we use only those memory that we need.
+
+Pointer varables like - head, temp, prev, curr, next - all these holds the address of the node it is pointing to. And with their help we can make the address of the node move to other place like putting address of one node into next/prev of other node to make that node point to this node.
+
+Why linkedlist?
+- Huge dataset and Data Manipulation
+- Variable size (not static), Insertion and Deletion without cost of extra memory and time
+- A linked list is a linear data structure which is used for storing homogenous or heterogeneous elements in a sequential order, where each element will be stored as a node which will contain a data part and an address part.
+
+Node - A basic unit of a Data Structure which we use for storing values/data
+
+Traversal - visiting each and every element in a particular order
+
+Types of LinkedList--
+1. Single LinkedList - one way traversal - traversal is possible only form Head -> Tail
+2. Double LinkedList - two way traversal - traversal is possible from Head <-> Tail
+3. Cyclic/Circular LinkedList - LL having a loop/cycle - last node pointing to first node
+    3.1 Using Singly LinkedList
+    3.2 Using Doubly LinkedList
+
+- When a node is not referenced, for example for deleting a node, we point current node to node next to the node to be deleted, so that the node in between that is to be deleted, is not referenced by any node.
+  And in Java, if something is not referenced, it is removed by Garbage Collector.
+
+--- Important to print System.out.println("LL is Empty."), for printing and deleting methods of LL(singly, doubly, circular, circular doubly).
+
+For finding GCD of 2 numbers - Euclid's Algorithm (Efficient algo) --
+
+gcd(a,b)
+- if b becomes 0, a become gcd
+
+    public static int GCD(int A, int B)
+    {
+        if(B==0) return A;
+        return GCD(B, A%B);
+    }
+
+    In Euclid's Algo, A is max and B is min, but in programming it passes test cases with A as min and B as min,
+    this is because, this interchanges their values in next rotation/iteration of recursion
+
+
+Deletion:---
+3 types:
+1. From Beginning
+2. From End
+3. From Given Position
+
+
+In 'Circular LL', we use 'do-while loop' and in 'Normal LL', we use 'while loop'.
+
+Floyd Algorithm -------------
+1. It is used to detect cycles in the LinkedList
+2. It works by having two pointers (slow and fast), one moving
+
+
+Checking if a LL is Palindrome --------
+1. Reverse 2nd half of LL
+2. Compare each node of 1st and 2nd half
+
+        ListNode fast = head;
+        ListNode slow = head;
+
+        while(fast != null && fast.next != null) // here the priority matters in this AND(&&) operator, as for odd number of nodes, if we first check fast.next = null, it will throw error
+        {
+            slow = slow.next;
+            fast = fast.next.next;
+
+            if(fast == slow)
+            {
+                return true;
+            }
+        }
+        return false;
+
+
+
+Printing LL using Recursion: RECURSION ALWAYS WORKD ON LIFO PRINCIPAL AS IT USES STACK CALLS
+
+--Normal Printing--
+
+void print(Node h)
+{
+    if(h == null) return;       //Base Case
+    System.out.println(h.val);
+
+    return print(h.next);       //Recursive Case on 'return'
+
+}
+
+--Reverse Printing - by writing print statement after recursive case so that first stack gets filled and then elements gets removed from top one by one, printing from last
+
+void rPrint(Node h)
+{
+    if(h == null) return;   //Base Case
+    rPrint(h.next);     // Recursive case
+
+    System.out.print(h.val);    //printing the val of current head
+
+}
+
+IN LINKED LIST QS, WE FOCUS ON LOSS OF ACCESS - like leetcode 61
+
+ ---------- 'head' or 'temp' is just a pointer of type 'Node' which just the address of node that it points to,
+  ------------ but 'dummy node' is a node which has both data part as well as address part
+    --------------Question with 'Dummy Node' --------------
+
+we use dummy node - to smooth and ease the process of comparision and traversal
+
+we use dummy node - when we have no clear idea about which one will be head or if range starts from head
+
+we use dummy node - when we are certain we are to use head node but not
+
+🧠 What is a Dummy Node?
+A dummy node (also called sentinel node) is an extra node we create at the beginning of the list, even though it doesn't hold meaningful data. It's a coding trick to simplify pointer manipulation, especially at the head of the list.
+
+ListNode dummy = new ListNode(-1);
+dummy.next = head;  //Now dummy.next acts like the actual head.
+
+
+
+💡 Why Use a Dummy Node?
+Because it helps avoid special cases for the head — like:
+Replacing the head
+Removing the head
+Reversing a sublist starting from the head
+Merging into a new list
+
+
+🔍 When Should You Use a Dummy Node?
+Use it when the head of the list might change due to the operation you're doing.
+
+Scenario	Use Dummy Node?	Why?
+Merging 2 sorted lists	✅	New head could be from either list
+Reversing part of the list	✅	If reversing starts at head, need easy backtracking
+Removing duplicates (when head may go)	✅	You might delete the head itself
+Removing duplicates (head won’t change)	❌	Simple traversal and re-linking is enough
+
+
+
+Doubly circular linked list-------
+Insertion;- for insertion in dcll, first do doubly part then do circular part.
+
+Node head = null;
+Node tail = null;
+
+void insert(int val)
+{
+    Node newNode = new Node(val);
+    if(head == null)
+    {
+        head = newNode;     //doubly part
+        tail = newNode;     //doubly part
+        tail.next = head;   //circular part
+        head.prev = tail;  //circular part
+    }
+
+    tail.next = newNode;    //doubly part
+    newNode.prev = tail;    //doubly part
+    tail = newNode;         //doubly part
+    tail.next = head;       //circular part
+    head.prev = tail;       //circular part
+}

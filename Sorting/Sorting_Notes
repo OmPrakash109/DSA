@@ -1,0 +1,55 @@
+Rearranging the data into a sequence according to user's preference.
+
+Sorting - A way of arranging data in a particular order
+
+String is sorted lexicographically - means in dictionary order
+
+Custom Comparator function - means if we define our own rule to compare things
+
+-- Basic Sorting algo
+Bubble sort
+Selection sort
+Insertion Sort
+
+-- Important sorting algo
+Merge sort
+Quick sort
+
+Heap sort - later on
+
+Every sorting algo follows certain steps
+
+
+--Bubble sort:
+Iteration - Largest element will reach correct position.
+Compare adjacent elements in each step (each time one less iteration as larger nums going rhs in each).
+arr[i] > arr[i + 1]
+
+
+-- Inbuilt sort, to sort Array --> Arrays.sort(arr) --> O(nlogn)
+-- To sort ArrayList --> Collections.sort(a) --> O(nlogn)
+if not asked and we have to do other things after sorting, then use Inbuilt sorting
+
+
+--Selection sort:
+Iteration - Smallest element will reach correct position first.
+'Selection' as we 'Select' Smallest element and put it in its correct position, in each iteration.
+
+What Selection Sort Does:
+It selects the minimum element from the unsorted part of the array.
+Then it places that minimum element at the current sorted index (i.e., arr[i]).
+Only one swap is done per outer loop iteration.
+
+
+--Merge Sort: (use Divide and Conquer)
+Divide the array in subarrays till single array as array of size 1 is always sorted, then merge the subarrays
+Total steps (divide wale) - 2 equal part me divide ho rha irrespective of odd or even - logN
+merge ka = N
+so total time complexity = O(NlogN)
+if N = 10^5/10^6 --> we can't use Bubble sort or Selection sort as their TC is O(n^2) which is beyond N = 10^8 time, so we must use Merge sort which has TC of O(NlogN) which is within the time range of N = 10^8
+
+--Quick Sort:
+
+
+
+--Insertion Sort: Insert element at their correct position

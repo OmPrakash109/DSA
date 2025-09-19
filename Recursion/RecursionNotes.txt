@@ -1,0 +1,59 @@
+Recursion: A function calling itself.
+-------------If a problem can be broken down into subproblems then we can solve it using Recursion--------
+
+Same as Loop is stopped using 'break' statement,
+Recursion is stopped using 'Base Case', where we use 'return' keyword
+
+Without base case, recursion will give TLE
+
+Internally it uses Call Stack
+
+Base case - to stop the current recursion. It is the condition where our recursion will stop making new calls
+Recursive case - recursion
+
+Stack Overflow error: If there is no base condition, function calls will keep happening and stack will be filled again and again, because of this memory of computer exceed the limit (as every function call will take some memory) and the stackoverflow error occurs
+
+Whenever we think of recursive case, we should think of possible all possible options
+
+If n options in recursion --> Recursion + Loop
+
+
+Two Types--
+1. Parameterized Recursion: wherein we want parameters to do the work/operation
+2, Functional Recursion: wherein we don't want parameters to do the work, useful when we  want the function to return something insted of printing
+
+sub Array - contiguous and in order
+subsequence - contiguous or non-contiguous but also in order
+
+
+Recursion is very important topic to understand the topics like - Backtracking, Binary Tree, Binary Search Tree, Linked List, and Dynamic Programming(VVI for Interviews), working of heaps, Graphs
+
+How function calls work in languages internally:-----------
+1. While the function is not finished executing, it will remain in Stack(LIFO), as main is the first function which is called, so main is the first function that will go in stack and last function to come out of the stack
+                when the function is staying in the stack, it means that function call is currently going on
+
+2.When a function finishes executing, it is removed from the stack and the flow of program is restored to where that function was called from
+
+-- Even though the same function is called again and again, every function call takes dedicated memory space in stack memory
+
+Why do we need Recursion?
+--It helps us in solving bigger/complex problem in a simpler way. e.g. DP question, Tower of Hanoi
+--We can convert the recursion solutions into Iteration(loops) and vice versa.(that we'll see in DP after learning Stacks and Queues)
+
+--Space Complexity is not constant.
+--It helps us in breaking down bigger problems into smaller problems.
+
+When we write the recursion in a formula, it is called recurrence relation.
+--The base condition is represented by answers we already have.
+
+Tree Representation - Recursive tree (try to figure out the recursive tree)
+
+
+
+
+
+
+
+
+
+

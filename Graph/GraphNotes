@@ -1,0 +1,406 @@
+A graph is a non-linear data structure used to represent multiple paths from a node.
+Components of Graph - Vertices and Edges (like how we had 'Nodes' and 'Links' in LinkedList)
+IN GRAPH, If we say, INDEX i, We mean VERTEX i
+
+There is no hierarchy present in a graph ds, so no parent-child relationship and hierarchy in things like 'Social Media' friends (nodes) or different paths through 'GPS'c
+
+Types of graph:
+1. Directed - only 1 way traversal is possible, unidirectional
+2. Undirected - two way traversal is possible, bidirectional
+3. Weighted (weights are present only on edges and not on vertices)
+4. Connected - every vertex that belong to the graph are connected by an edge to each other.
+5. Disconnected/Disjoint graph - every node that belongs to the graph are not connected but part of the same graph, the individual components are taken together to be part of a single graph
+6. Cyclic
+7. Acyclic
+8. Complete
+
+
+Representation:
+1. Adjacency list --- vertices = rows
+2. Adjacency matrix --- square matrix - used for DFS traversal of disjoint graph (which can't be done using adjacency list as efficiently as adjacency matrix)
+3. Edge list
+
+For Weighted Graph and BFS Traversal --
+- we use Adjacency Matrix and in place of 1 we place weights of corresponding edge
+
+
+*************ALGORITHMS************
+1. Prim's Algoritms -   used for finding MST (tree with minimum total weight removing loops), by traversing the neighbouring vertices with smaller edge weight/cost
+2. Kruskal's Algorithm -    used for finding MST (tree with minimum total weight removing loops), by sorting the edges in increasing order of weight and traversing to them by avoiding loops.
+3. Union-find algorithm -   used for finding whether adding a particular edge will create a loop within our graph or not, like it is used for checking whether a path is existing between any 2 nodes (src and des or vertex 1 and vertex 2), if already path is existing and if we add direct edge to that, it becomes a loop. Union-find algo is used in Kruskal's algo also to checking for LOOP.
+4. Dijkstra's Algorithm -   Single-source shortest path algorithm - used for checking minimum cost required for visiting all other vertices/destinations from the src vertex, considering any one vertex as source, gives min cost to reach each of the vertices in 'resultant' array.
+                            In Dijkstra's alog, like Prim's algo, we use neighbouring concept, like here whatever vertex we visit, we consider it's neighbouring vertices and 'relax' them
+                            Drawback of Dijkstra's algo - if weight of edge/cost of vertex is negative(-ve) then dijkstra's algo 'may' not give, so for that specific cases we use 'Bellman-Ford algo'.
+5. Bellman-Ford Algorithm - Single-source shortest path algorithm (better version of dijkstra) - same as Dijkstra's algo but handles negative weight edges as well, input is Edge list into ArrayList<Edge> graph = new ArrayList<>() and src vertex
+                            In Bellman-ford, Relaxation for of the edge list is done n-1 or v-1 times where n or v are the number f vertices.
+6. Floyd-Warshall Algorithm
+
+         -------------------------------------------------------------------------------------------------
+        |    PNKE DNBE - Prim's Neighbours Kruskal's Edges | Dijkstra's Neighbours Bellman-ford Edges     |
+         -------------------------------------------------------------------------------------------------
+            Neighbours - Greedy appraoch        Edges - DP approach
+
+Spanning Trees - set of trees from a given graph, each with different combinations of minimum number of edges such that all the vertices are traversed
+MST (Minimum Spanning Tree) - Concept - Removing the loop from a graph in such a way that the resulting Tree Structure will have Minimum Total weight. (Found in Prim's Algorithm and Kruskal's Algorithm)
+In both Prim's and Kruskal's, we avoid loops as they find MST and trees don't have loops.
+
+----------Prim's Algorithm: used for finding MST (Minimum Spanning Tree) (neighbouring concept)
+
+For Minimum Spanning Tree, that spanning tree is selected that has minimum total weight/cost
+For Maximum Spanning Tree, that spanning tree is selected that has maximum total cost/weight
+
+
+-----------Kruskal's Algorithm
+-> 2-step process
+1. Find/extract edge with smallest weight
+2. Ensure no loop/cycle occurs
+
+
+Kruskal's algo is manually easier to perform
+
+In Prims, we start with a vertex and check it's neighbours and select one with smaller weight and continue this.
+As we have to compare for getting smaller weight, so we take priority queue
+
+In Kruskal's, we directly take the edges with smaller weights and here we have to consider all the edges at same time and choose the edge with smallest weight,
+so we implement is using the 'Edge list' implementation of graph.
+
+kruskal Algo--
+1. Store all edges in ArrayList/Array
+2. sort it according to weight in ascending order
+3. access edges one by one
+4. Ensure no loop occurs - Algorithm - Union-find algorithm
+
+----------Union-find algo:--
+1. First make an array of size = number of vertices, and within that store index values as elements.
+2. Then we start extracting edges from lower to higher and for each edge, we check whether 'src' and 'des' index hava their own index as elements:
+                            if Yes, REPLACE THE 'src' VALUE'S INDEX WITH THE 'des' INDEX'S value. - here focus on words as to get what is getting replaced with what.
+                            *if Not then we move to that index value till element and index value are not same, till end.
+                            if both source and destination indices reaches same position/value then LOOP is present within our current MST or normal Spanning tree.
+
+
+Dijkstra's Algorithm operates exclusively on graphs with non-negative edge weights, making it ideal for applications like GPS navigation or network routing where weights represent physical distances.
+It employs a greedy approach, prioritizing the nearest unvisited node using a priority queue, which gives it an efficient time complexity of O((∣E∣+∣V∣)log∣V∣).
+While it works for both directed and undirected graphs, it cannot detect negative cycles and fails entirely if negative weights exist.
+Its speed and simplicity make it the default choice for standard shortest-path problems in road networks or infrastructure design.
+
+Bellman-Ford Algorithm specializes in handling graphs with negative edge weights and detecting negative cycles in directed graphs, a critical feature for financial models like arbitrage detection.
+Using dynamic programming, it iteratively relaxes all edges for ∣V∣−1 iterations, resulting in a higher time complexity of O(∣V∣⋅∣E∣).
+Though slower and primarily suited for directed graphs, its ability to manage negative weights and identify cycles ensures reliability in scenarios involving debt calculations, risk analysis, or any system where costs can dip below zero.
+This robustness comes at the cost of practicality for large-scale datasets.
+
+
+---------------Dijkstra's Algorithm ----------------
+Used to find minimum distance between source and all other vertices. (source can be any particular starting vertex, which was not the case in prim's and kruskal's)
+If we need shortest path in terms of minimum number of edges, We use BFS, but if need shortest path in terms of Minimum weight/cost, We use Dijkstra's Algo.
+As Dijkstra uses Greedy approach to get to neighbour with minimum weight, We use 'PriorityQueue' (min-heap) to get the edge with Minimum weight (that we setup by implementing 'Comparable<Edge>' with 'Edge' class where in we override 'compareTo' method with weight 'w' as priority.
+
+Relaxation - The process of reducing the cost for reaching a particular vertex/destination.
+In Dijkstra, the main process is relaxation (like how in  kruskal, the main process was union-find algorithm (finding minimum total cost by avoiding loops)).
+In Dijkstra's algo - Relaxation - (uses neighbouring concept - Greedy)
+
+Dijkstra Notation-
+u -> source
+v -> dest
+c -> weight/cost to react destination
+
+d[ui] + c(ui,vi) < d[vi], if cost of current vertex/src + cost of reaching from current vertex/src to destination vertex is less than the cost of the destination vertex, then do relaxation
+
+1. Once the graph has been built, we call the dijkstra method where,
+We need 3 structures in programming part of Dijkstra's Algorithm
+(1). solution/resultant ArrayList 'cost'- to store the solution that is minimum cost to reach each vertex/minimum distance from src vertex
+(2). PriorityQueue - whenever we relax a particular vertex, we push it inside the priority queue, as it means we had discovered a new path with shorter distance or lesser weight/cost
+(3). boolean visited Array - to keep track of whether a particular vertex is visited or not to escape the continuous access of the shortest element only
+
+2. Fill all the values of the 'cost' array with infinity (Integer.MAX_VALUE) showing that they are far apart initially. And also fill source index with '0' as no time/cost/distance required to go from src to src / k to k.
+
+3. Then we Seed the PriorityQueue - means add the starting edge in the queue which would be 'pq.add(new Edge(k,k,0))' where k is the src vertex.
+
+4. Now do the typical Queue/PriorityQueue qs ops like RMW - 'Remove' | 'Mark as Visited' | 'do necessary Work' until the PriorityQueue 'pq' is Empty...
+        R - Remove the current top edge 'E' of the PriorityQueue and stored in a variable.
+        M - Once the edge is removed from the PriorityQueue, first check if it's des vertex or des index in vis[] is already visited(true) or not(false), if 'E.d' as true in the Visited array 'vis', showing we have got the minimum cost/weight/distance for that index of 'cost' and we do not need to visit it again.
+        W - in this case, our Work is to run a 'for' loop to get all the neighbouring edges of the current edge's 'des' vertex (E.d) and take each edge one by one (using loop variable 'i') and for each edge,
+            whether the weight of current main edge + weight of current iteration edge is less then weight/cost of reaching current iteration edge's 'des' vertex in the 'res'/'cost' array, if Yes, then place the sum into current iteration edge's des index of 'res'/'cost' array. (This is Relaxation)
+            and then after Relaxation, add the edge to the PriorityQueue.
+            Finally return the 'res'/'cost' array or print in the dijkstra's method itself.
+
+
+        -----> poll the top of PriorityQueue (which will be having edge with minimum weight/cost/time/distance), if the des vertex of the edge is already visited, continue,
+       |        or else mark it as visited and relax all it's neighbouring vertices and push em to the pq, repeat it until pq is Empty. ------
+       |______________________________________________________________________________________________________________________________________|
+
+******Key concept in Dijkstra's algorithm **** once a vertex v is marked as visited (vis[v] = true), its shortest path is finalized and can no longer be updated/relaxed.
+❓ Your question:
+If a vertex like E.d is already visited (vis[E.d] == true), why can't we still check and relax its neighbours? What if we get a smaller cost/time through it?
+
+✅ Short answer:
+In Dijkstra’s algorithm, once a node is visited, it means we have already found the shortest possible path to that node — so:
+🔒 We don’t need to revisit or relax its neighbors again via this node.
+
+🔍 Detailed Explanation:
+💡 Core property of Dijkstra:
+We always pick the smallest distance from the priority queue.
+That guarantees that when we process a node for the first time, it already has the shortest path.
+Any later path to it must be equal or greater, so we don’t need to consider it again.
+
+Hence:
+Once a node is visited, it's "locked" with its shortest time — and there's no need to reprocess it.
+
+🔄 What do we relax in Dijkstra’s algorithm?
+We relax an edge, which may lead to updating the cost of a neighboring vertex.
+
+RELAXATION IN DIJKSTRA'S ALGORITHM::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+
+pq.offer(new Edge3(k,k,0));     //seeding the PriorityQueue with edge as soon as we get new cost, with same src and des as src, with weight 0 (it is typically done before the RMW ops of Queue/PriorityQueue)
+while(!pq.isEmpty())    //do RMW until the PriorityQueue becomes empty, mean until all the vertices are marked as visited and minimum distance found from src to each vertex.
+{
+    Edge3 E = pq.poll();    //Remove/poll the top of the PriorityQueue which holds the edge with minimum weight
+
+    if(vis[E.d]) continue;      //if the destination vertex of current edge is already visited means minimum distance/cost for the vertex has been found so skip the iteration for it.
+    vis[E.d] = true;    //if not then Mark as visited
+
+    for(int i = 0; i < graph.get(E.d).size(); i++)  //Now check all the neighbour vertices through it's respective neighbour Edge, of the just visited vertex, and push em to pq.
+    {
+        //E has already been relaxed, so now we'll relax the neighbouring vertices of E.
+        Edge3 neighbourEdge = graph.get(E.d).get(i);    //store each edge one by one.
+        //🔄In Dijkstra’s algorithm, We relax an edge, which may lead to updating the cost of a neighboring vertex.
+        if(E.w + neighbourEdge.w < cost[neighbourEdge.d])   //check whether weight of current edge (which is technically the src vertex weight so far) + weight of its current neighbour edge is less than the weight/cost of neighbour edge's des vertex which is the neighbour vertex with potential minimum weight.
+        {
+            cost[neighbourEdge.d] = E.w + neighbourEdge.w;  //if above condition is true, then update the cost array's neighbour edge des vertex (which is also the index of the des vertex) with the smaller cost/distance.
+            pq.offer(new Edge3(E.d, neighbourEdge.d, cost[neighbourEdge.d]));   //After relaxation, push the neighbour edge with updated cost to pq.
+        }
+    }
+}
+
+✅ Sample Input:
+Let’s assume this input is entered:
+
+5 6
+0 1 2
+0 2 4
+1 2 1
+1 3 7
+2 4 3
+3 4 1
+0
+
+This means:
+5 vertices (0 to 4)
+6 edges
+
+Start from vertex 0
+
+✅ Graph Representation:
+We'll build this adjacency list (graph):
+
+graph[0] = [ (0→1, w=2), (0→2, w=4) ]
+graph[1] = [ (1→2, w=1), (1→3, w=7) ]
+graph[2] = [ (2→4, w=3) ]
+graph[3] = [ (3→4, w=1) ]
+graph[4] = [ ]
+
+✅ Step-by-Step Execution of Dijkstra's
+We call:
+int res = dijkstras(graph, 5, 6, 0);
+
+🔹 Initialization:
+path[] = [0, ∞, ∞, ∞, ∞]
+vis[]  = [false, false, false, false, false]
+pq     = [ (0→0, w=0) ]   // we start from 0
+
+🔹 First Iteration:
+Edge E = pq.poll();    // E = (0→0, w=0)
+//E.d = 0, E.w = 0
+Not visited: mark vis[E.d] = vis[0] = true
+
+Now check all neighbors of 0 → loop over graph.get(0)
+Neighbors:
+
+(0→1, w=2)
+current distance to 1: ∞
+new = E.w + des.w = 0 + 2 = 2
+Update path[1] = 2, add (0→1, w=2) to PQ
+
+(0→2, w=4)
+current distance to 2: ∞
+new = 0 + 4 = 4
+Update path[2] = 4, add (0→2, w=4) to PQ
+
+path = [0, 2, 4, ∞, ∞]
+pq = [ (0→1, w=2), (0→2, w=4) ]
+
+🔹 Second Iteration:
+E = pq.poll();  // (0→1, w=2)
+//E.d = 1, E.w = 2
+Not visited: mark vis[1] = true
+Neighbors of 1: (1→2, w=1), (1→3, w=7)
+
+(1→2):
+new = 2 + 1 = 3
+current = 4 → update to 3
+path[2] = 3, add (1→2, w=3) to PQ
+
+(1→3):
+new = 2 + 7 = 9
+current = ∞ → update
+path[3] = 9, add (1→3, w=9) to PQ
+
+path = [0, 2, 3, 9, ∞]
+pq = [ (1→2, w=3), (0→2, w=4), (1→3, w=9) ]
+
+🔹 Third Iteration:
+E = pq.poll();  // (1→2, w=3)
+//E.d = 2, E.w = 3
+Not visited: mark vis[2] = true
+Neighbors of 2: (2→4, w=3)
+
+(2→4):
+new = 3 + 3 = 6
+current = ∞ → update
+path[4] = 6, add (2→4, w=6) to PQ
+
+path = [0, 2, 3, 9, 6]
+pq = [ (0→2, w=4), (1→3, w=9), (2→4, w=6) ]
+
+🔹 Fourth Iteration:
+E = pq.poll();  // (0→2, w=4)
+E.d = 2 is already visited → skip   //once a vertex v is marked as visited (vis[v] = true), its shortest path is finalized and can no longer be updated/relaxed.
+
+🔹 Fifth Iteration:
+E = pq.poll();  // (2→4, w=6)
+//E.d = 4, E.w = 6
+
+Not visited: mark vis[4] = true
+
+Neighbors of 4 = none → continue
+
+🔹 Sixth Iteration:
+E = pq.poll();  // (1→3, w=9)
+//E.d = 3, E.w = 9
+Not visited: mark vis[3] = true
+Neighbors of 3: (3→4, w=1)
+
+(3→4):
+new = 9 + 1 = 10
+current = 6 → no update
+All vertices visited, pq is empty.
+
+🔹 Final Path Array:
+path = [0, 2, 3, 9, 6]
+This means:
+Distance from 0 → 0 = 0
+Distance from 0 → 1 = 2
+Distance from 0 → 2 = 3
+Distance from 0 → 3 = 9
+Distance from 0 → 4 = 6
+
+🔹 Output:
+We print:
+
+0 2 3 9 6
+Maximum distance = 9, so:
+
+res = 9
+✅ Summary of How E.d and E.w Are Used:
+E.d → current node we’re exploring
+E.w → shortest distance so far to reach E.d
+graph.get(E.d) → get all edges going out from current node
+des.w → cost to go to a neighbor
+
+
+
+
+---------------Bellman-Ford Algorithm -----------------
+1. Once the graph has been built (as Edge List graph), We call the bellman-ford method wherein We make a resultant array 'res' or 'd' with the size as number of vertices and fill it with infinity (Integer.MAX_VALUE), just like we did in Dijkstra's algo.
+    So initially, we don't know how much cost/weight we need to spend to reach those vertices so filled the 'res' array with infinity so all the vertices are initially in stressed state, so we'll relax em.
+
+2. Relaxation (based on edges - DP) - first relax src vertex by placing 0 into the src vertex index as there is no time/cost in going form src to src. (if we assumed src as 0 then 0th index = 0)
+                Unlike Dijkstra's algo, where we used to give priority to 'neighbours', in Bellman-Ford we give priority to 'edges' and relax edges one by one,
+                So we had build Edge list graph.
+        Considering,
+        u - source, d[u] - cost to reaching to source vertex
+        v - destination - d[v] - cost to reaching to destination vertex
+        c(u,v) - edge cost of going from src to destination
+        so, in relaxation which is same as dijkstra's relaxation:
+
+        if(d[u] + c(u,v) < d[v])
+        {
+            then d[v] = d[u] + c(u,v)
+        }
+
+        i.e. if the src cost + cost from src to dest(edge cost) is less than dest cost, then update cost of des as sum of src cost and cost from src to dest(edge cost).
+
+3. Relaxation must happen n-1 times, where n is the number of vertices, n-1 as 1 vertex is source.
+
+RELAXATION IN BELLMAN-FORD:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+
+//Relaxation v-1 times
+for(int i = 0; i < v-1; i++)
+{
+    for(Edge4 edge : graph)  //relaxing the graph's vertices for the current iteration
+    {
+        if(d[edge.s] != Integer.MAX_VALUE && d[edge.s] + edge.w < d[edge.d])    //the first part of the condition 'Ensure the edge's source has been visited (safe to relax)' avoiding overflows as if d[edge.s] is already Integer.MAX_VALUE and we add edge.w to it, it'll overflow and give -ve or incorrect result
+        {                                                                       //the second part of the condition checks 'to See if the new path offers a shorter distance'
+            d[edge.d] = d[edge.s] + edge.w;
+        }
+    }
+}
+
+
+
+🔍 Key Differences First:
+    Feature	                                Dijkstra	                                          Bellman-Ford
+Handles Negative Weights	                  ❌ No	                                                ✅ Yes
+Edge Relaxation	            Only for unvisited nodes with the shortest path	                    All edges in each iteration
+Time Complexity	                            O((V + E) log V) with min-heap	                        O(V * E)
+Optimal                 For	Single Source Shortest Path with non-negative weights	    Single Source Shortest Path with negative weights or limited number of edges (like K-stops)
+Priority Queue Required	                    ✅ Yes	                                                 ❌ No
+Stops/Edge Constraint Handling	        ❌ Needs modification	                                 ✅ Naturally fits
+
+✅ Use Dijkstra when:
+You want the shortest path from src to all nodes or a single destination.
+All edge weights are non-negative.
+You want an efficient solution for large graphs with many nodes/edges.
+There's no limit on number of steps/stops/edges.
+
+🔸 Common Patterns:
+“Find the minimum cost/time to reach a destination.”
+“Shortest path from one node to another in weighted graph.”
+
+Leetcode Problems:
+743. Network Delay Time
+787 (with modification)
+Dijkstra's variation in grid pathfinding (e.g. minimum effort path)
+
+✅ Use Bellman-Ford when:
+The graph can contain negative weight edges.
+The problem involves a limit on number of stops, edges, or hops.
+You want a simpler implementation (no priority queue).
+Graph size is small to medium (since it's slower than Dijkstra).
+
+🔸 Common Patterns:
+“Find shortest path with at most k edges.”
+“Detect negative weight cycles.”
+“Relax all edges k times.”
+
+Leetcode Problems:
+787. Cheapest Flights Within K Stops → Bellman-Ford works naturally
+Detect Negative Cycle problems
+Minimum Cost to Reach Destination Within Time (if edge time or cost is limited)
+
+✅ Example-Based Summary:
+Problem Example	                                                Use	                                Why
+Network Delay Time	                                          Dijkstra	                No edge constraint, all weights positive
+Cheapest Flight Within K Stops	                        Bellman-Ford or modified Dijkstra	    Because of stop (edge count) limit
+Detect Negative Cycle in Graph	                               Bellman-Ford	                Dijkstra can't handle negatives
+Grid with movement cost (like Leetcode 1631)                   Dijkstra	                    Grid with weights, no edge limit
+Reach destination in minimum time with edge cost <= x         Bellman-Ford	            Cost/time edge filtering, often small constraints
+Minimum Cost to Reach Destination with Fuel Limit	    Modified Dijkstra or Bellman-Ford	   Depends on edge/fuel constraints
+
+🧠 TL;DR Rule of Thumb:
+If Problem Says	Use
+"Minimum cost / time from A to B with positive weights"	Dijkstra
+"K stops / at most K edges / K hops"	Bellman-Ford
+"Negative weights"	Bellman-Ford
+"No constraints on path length and all weights non-negative"	Dijkstra
+"Relax all edges multiple times"	Bellman-Ford
+"Want fastest path with any condition + positive edges"	Dijkstra with modifications

@@ -1,0 +1,7 @@
+Time Complexity - Variation of time with input size;
+Runtime - Total time for execution
+
+
+
+For any prime number, if any value between 1 -> Math.sqrt(n) divide n then n is not a prime number;
+Every non-prime number will have a factor/divisor between 1 -> Math.sqrt(n)

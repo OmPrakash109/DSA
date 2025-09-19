@@ -1,0 +1,23 @@
+- ArrayList/Dynamic Array - When size of the array (stream of number) is not given
+
+- When stream of number is given - for example user is giving a certain number/streams of inputs each time and we have to give min/max or something
+
+- size - abhi kitne element store kar rha
+capacity - kitne element store kar sakta hai
+
+- Intially, in any ArrayList, size = 0 and capacity = 1
+on adding any element size increases by 1 and capacity multiplies by 2
+
+size = 0        size = 1        size = 2        size = 3
+cap = 1         cap = 2         cap = 4         cap =
+
+add --> O(1)
+size --> O(1)
+get --> O(1)
+remove --> O(n)
+
+- In any DS, if we do shifting, the time complexity becomes O(n)
+
+- ArrayList of ArrayList is used when in each row of matrix size if different(number of cols are different)
+
+- Leetcode ke question pe left side 'List' use karenge(which is an interface) and right side 'ArrayList' karenge (which is a class) though working of both is exactly same, and 'ArrayList' class implements 'List' interface only

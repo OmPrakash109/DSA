@@ -1,0 +1,17 @@
+It is a sorted hierarchical tree data structure where all the left elements of a data/value/node is smaller and all the right elements are of higher values.
+
+    l < curr < r
+
+Properties of BST:
+
+1. Values in BST are in sorted Ascending order.
+2. Left subtree elements must be less than than root and right subtree elements must be greater than root.
+3. Every subtree must also be a BST.
+4. Easier to insert, delete or search element compared to BT.
+5. May contain duplicate values. (dictionaries)  //Though the general notion is only < or > but there might be duplicate values
+6. Exception: A tree with zero/one node is considered as BST.
+
+********** To get the sorted ascending order node values -> Inorder Traversal of BST**************
+
+
+

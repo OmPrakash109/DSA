@@ -1,0 +1,30 @@
+Fractional Knapsack
+0/1 Knapsack uses DP.
+
+
+Fractional Knapsack
+
+Avneet Singh
+21175
+Feb 15, 2021
+Feb 15, 2021
+Interview
+QUESTION :
+Given weights and values of N items, we need to put these items in a knapsack of capacity W to get the maximum total value in the knapsack.
+Note: Unlike 0/1 knapsack, you are allowed to break the item.
+
+THOUGHT PROCESS
+The logic is simple , sort all the items on basis of 'VALUE PER UNIT' and add whole item if it's weight is less than capacity otherwise
+add the portion of that item.
+
+ALGORITHM
+
+Declare a max priority queue and implement its comparator based on VALUE PER UNIT
+2) Now push every item in pq
+While (capacity > 0 && pq is not empty) keep poping the top element
+3.1) If the top item's weight <= capacity
+3.1.1) add it's value in 'total_value' and decrease the capacity by item's weight
+3.2) else if item's weight > capacity
+3.2.1) increment value accoring to the remaning capacity only and make capacity to zero
+==> total_value += (double)top.value / top.weight * capacity;
+return the total_value

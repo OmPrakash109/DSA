@@ -1,0 +1,189 @@
+Sieve Of Erathosthenes ------
+Used to find prime numbers from 1 to N
+
+TC - O(nloglogn) and not n^2
+SC - O(n)
+
+Every time 'i' should start with i^2:
+why --> val < i^2 already checked & marked by lower prime numbers (as checked practically on paper by making array)
+
+for(int i = 2; i*i <= n; i++)    //in outer loop we check from 2 to sqrt of n, that's enough for checking prime
+{
+    for(int j = i*i; j <=n; j+=i)   //Every time 'i' should start with i^2 as val < i^2 already checked & marked by lower prime numbers (as checked practically on paper by making array)
+
+    {
+        arr[j] = true;
+    }
+}
+
+For Time complexity, outer loop number of iteration is negligible compared to inner, so not considered in TC,
+                    Inner loop is not running for each i but incrementing each time by i
+
+
+
+Segmented Sieve -----------
+Used to find prime number among the given Segment.
+Idea for Segmented Sieve - All divisors of a number appear on pair.
+It is a Space Optimized variation of Sieve for handling the below cases:
+- n is very large(say 10^9) (isPrime[] would become very large, which would be inefficient or may be not allowed)
+- we have a range [low, high] as input and high is very large (say 10^9)
+
+Consider range - 18 to 30
+L = 18 and R = 30  , offset = (R-L+1)
+
+1. First call sieve method as sieve((int)Math.sqrt(R)), to find primes from 2 upto sqrt(R) using eratosthenes
+Why? - 2 reasons -
+1st - every non-prime number is divisible between 1 to sqrt(n)
+
+ --primes = [2,3,5]
+
+2. Then call segmented method 'seg' where in, Create an array of size (R-L+1), initially all values will be false
+here, size of isPrime[] = R-L+1 = 30-18+1 = 13 (indices from 0 to 12)
+Then mark multiple of primes = [2,3,5] as True, the false indices+L will be the Primes, store em in 'res' ArrayList<>() and return it.
+
+//logic to find first multiple of l/p, see the code for full understanding
+int l = 18;
+int p = 5;
+int res = (int)Math.ceil((double)l/p) * p;  //ceil function works only on double.
+System.out.println(res);
+
+
+
+Pascal's Triangle -------
+All the values are nCr where,
+n = column
+r = row
+But shortcut method: [i-1][j] + [i-1][j-1]     (leetcode 118. Pascal's Triangle)
+But for Leetcode 119. Pascal's Triangle II uses binomial approach for better efficiency using result 'res' and multiplier 'mul'
+
+class Solution {
+    public List<Integer> getRow(int rowIndex) {
+        List<Integer> pascal = new ArrayList<>();
+        pascal.add(1);
+
+        int mul = rowIndex;
+        long res = 1;
+
+        for(int r = 1; r <= rowIndex; r++)
+        {
+            res = res*mul/r;
+            mul--;
+            pascal.add((int)res);
+        }
+        return pascal;
+    }
+}
+
+
+       ___________________________
+      |  Res = Res * base + val;  |   //Used to form number from digits, the digits can be decimal (then base will be 10), can be binary (base will be 2) or can be character like 'A' (base will be 26)
+       ----------------------------
+Important formula - used in 4-5 qs  // used in Basic calculator q also, for getting sequence of digits are there if there, using while loop
+
+To shift to left side -> * 10
+To shift to right side -> / 10
+
+Leetcode 7. Reverse Integer
+
+class Solution {
+    public int reverse(int x) {
+        long res = 0;
+        while(x != 0)
+        {
+            int val = x % 10;
+            res = res * 10 + val;   //taken base = 10
+            x /= 10;
+        }
+        if(res < Integer.MIN_VALUE || res > Integer.MAX_VALUE) return 0;
+        return (int)res;
+    }
+}
+
+
+Leetcode 1290. Convert Binary Number in a Linked List to Integer
+
+/**
+ * Definition for singly-linked list.
+ * public class ListNode {
+ *     int val;
+ *     ListNode next;
+ *     ListNode() {}
+ *     ListNode(int val) { this.val = val; }
+ *     ListNode(int val, ListNode next) { this.val = val; this.next = next; }
+ * }
+ */
+class Solution {
+    public int getDecimalValue(ListNode head) {
+        int res = 0;
+        while(head != null)
+        {
+            int val = head.val;
+            res = res * 2 + val;    //taken base = 2
+            head = head.next;
+        }
+        return res;
+    }
+}
+
+
+Leetcode 171. Excel Sheet Column Number
+
+class Solution {
+    public int titleToNumber(String columnTitle) {
+        int res = 0;
+        for(int i = 0; i < columnTitle.length(); i++)
+        {
+            char ch = columnTitle.charAt(i);
+            res = res*26 + (ch - 'A' + 1);  //taken base = 26
+        }
+        return res;
+    }
+}
+
+
+
+* Any even number x 5 => gives 1 trailing Zero.
+If we find number of multiples of 5 in the given number, that will be number of trailing 0s.
+Multiple of 25 gives 2 trailing 0s as 25 = 5x5
+
+From n -> find multiples of 5 count
+
+Leetcode 172. Factorial Trailing Zeroes
+
+class Solution {
+    public int trailingZeroes(int n) {
+        int res = 0;
+        while(n >= 5)
+        {
+            res += n/5;
+            n /= 5;
+        }
+        return res;
+    }
+}
+
+✅ Key Insight:
+A trailing zero is created by a factor of 10, and:
+
+10 = 2 × 5
+In any factorial, there will always be more factors of 2 than factors of 5.
+So, the number of trailing zeroes in n! is equal to the number of times 5 is a factor in numbers from 1 to n.
+But here's the catch:
+
+Numbers like 25 or 125 contribute more than one 5.
+25 = 5 × 5, so it contributes two 5s.
+125 = 5 × 5 × 5, so it contributes three 5s.
+
+
+
+Leetcode 42. Trapping Rain Water
+Observations & Logic:
+*Edges/border cells will not store any water.
+*Pothole: Minimum among the border cells
+*For 2D grid: we only looked min and max between left and right
+
+Leetcode 407. Trapping Rain Water II
+Observations & Logic:
+*Edges/border cells will not store any water.
+*Pothole: Minimum among the border cells
+*Bur For 3D grid: we will take 4 direction, L,R,U & D.

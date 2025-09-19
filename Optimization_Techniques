@@ -1,0 +1,27 @@
+1. BackTracking
+2. Greedy
+3. DP (Dynamic Programming)
+
+Backtracking ----------
+
+To visit all the possible paths or to get all the feasible solutions.
+
+
+Greedy ------------
+
+To get the optimal without much work - greedy approach
+Try to get whatever maximum/minimum is approachable first.
+
+
+DP
+
+Take all the possibilities to get the optimal solution.
+A technique where an algorithm problem is first broken down into sub-problems, the results are saved,
+and then sub-problems are optimized to find the overall solution.
+
+Or
+
+Optimization of recursion.
+
+Both definitions are important as some problems are solved using 1st def and some are solved using 2nd def.
+

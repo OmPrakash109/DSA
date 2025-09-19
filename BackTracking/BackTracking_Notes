@@ -1,0 +1,619 @@
+In Recursion - 2 cases:
+1. Base Case/Condition
+2. Recursive case/call
+
+When we don't want one optimal solution but all feasible solutions, we use BackTracking.
+
+In BackTracking - Syntax or Template - 5 states: GEARUB
+1. Goal State   - similar to base case of Recursion
+2. Exploration State
+3. Action State - do state - INCLUDE
+4. Recursive call
+5. Undo/Backtrack - undo state - EXCLUDE - whatever Action we are taking (whatever we do in Action state, exactly opposite we do
+
+In Certain questions, Action can come after Recursive Call as well 2nd time, and in certain questions only Action, Recursion and Backtracking states are used.
+
+States 3,4,5 will be inside State 2 (Action do-State, Recursive call, Undo/Backtracing codes will be written inside Exploration state which is a for loop iterating through/exploring the main array)
+
+// We can write Action state before Exploration state first as we don't have to have to check for any condition like whether visited or any condition before adding to current sub-result
+        _____________________________________________
+       |  BACKTRACKING Question HINT - if they ask:  |
+        -------   "ALL possible paths"        -------
+              |  "ALL possible permutations"  |
+              |  "ALL possible combinations"  |
+              |   "ALL possible subsets"      |
+              |     "Generate ALL"            |
+              |     "Compute All"             |
+               -------------------------------
+           (In Recursion  qs, they ask only one)
+
+
+
+Leetcode : 46. Permutations
+
+Given an array nums of distinct integers, return all the possible permutations. You can return the answer in any order.
+
+
+
+Example 1:
+
+Input: nums = [1,2,3]
+Output: [[1,2,3],[1,3,2],[2,1,3],[2,3,1],[3,1,2],[3,2,1]]
+Example 2:
+
+Input: nums = [0,1]
+Output: [[0,1],[1,0]]
+Example 3:
+
+Input: nums = [1]
+Output: [[1]]
+
+
+Constraints:
+
+1 <= nums.length <= 6
+-10 <= nums[i] <= 10
+All the integers of nums are unique.
+
+
+Code:
+
+package BackTracking;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Scanner;
+
+public class Permutations
+{
+    public static void main(String[] args)
+    {
+        Scanner sc = new Scanner(System.in);
+        String[] arr = sc.nextLine().split(" ");
+        int len = arr.length;
+        int[] nums = new int[len];
+        for(int i = 0; i < len; i++)
+        {
+            nums[i] = Integer.parseInt(arr[i]);
+        }
+
+        List<List<Integer>> res = permute(nums);
+        System.out.println(res);
+    }
+
+    static List<List<Integer>> res = new ArrayList<>(); // This is our result collector. We need to store multiple permutations, and each permutation is itself a list of integers. We declared it global as All recursive calls need access to add their final permutations here.
+
+    public static List<List<Integer>> permute(int[] nums)
+    {
+        List<Integer> temp = new ArrayList<>();     //  stores the current permutations being built
+        boolean[] used = new boolean[nums.length];  // to Track which elements we've already used in current permutation (as repetitions are not allowed in permutations unless specified), Each index corresponds to an element in 'nums', All 'false' initially (nobody is used yet).
+
+        doPermutations(nums, temp, used);   //Start the recursive exploration, like here, Go arrange every number in all possible ways
+        return res; //Return all collected permutations
+    }
+
+    public static void doPermutations(int[] nums, List<Integer> temp, boolean[] used)   //nums: Original array (never changes)  |   used: Current state of which elements are taken   |    temp: Current permutation being built
+    {
+        //Goal State
+        if(temp.size() == nums.length)  //If current permutation has same length as original array, means we have got all numbers for current permutations as A complete permutation uses every element exactly once.
+        {
+            res.add(new ArrayList<>(temp));     //we add copy of 'temp' Because temp keeps changing as we backtrack, if we write res.add(temp) it would add the same reference multiple times
+            return; //Exit this recursive branch
+        }
+
+        //Exploration State - Try every possible element for the current position
+
+        for(int i = 0; i < nums.length; i++)
+        {
+            if(used[i] == false)    //Availability check - Only proceed if this element hasn't been used in current permutation. It Prevents duplicates in same permutation (each element used exactly once)
+            {
+                //Action state - do state
+                temp.add(nums[i]);   //Adding current element to the permutation being built
+                used[i] = true;     //as soon as adding current element to the permutation being built, Mark this element as taken
+
+                //Recursive call - The Recursive Leap
+                doPermutations(nums, temp, used);   //Explore all possibilities with current choice made. Now that we've placed this element, arrange everyone else in all possible ways
+
+                //BackTracking/Undo state - whatever action we are taking, exactly opposite we do
+                temp.remove(temp.size()-1);     //Remove the last added element, We just added nums[i], so it's at the end
+                used[i] = false;    //Mark element as available again so they are available for other positions,
+            }
+        }
+    }
+}
+
+
+
+/*
+Permutation Backtracking - Complete Dry Run
+Input: nums = [1, 2, 3]
+Goal: Generate all permutations → [[1,2,3], [1,3,2], [2,1,3], [2,3,1], [3,1,2], [3,2,1]]
+Initial Setup
+res = []                    // Global result list
+nums = [1, 2, 3]           // Input array
+temp = []                  // Current permutation being built
+used = [false, false, false]  // Track which elements are used
+
+Call Stack Visualization
+CALL 1: permutation(nums, used=[F,F,F], temp=[])
+Goal Check: temp.size() == 3? → 0 == 3? → NO, continue exploring
+For Loop: i = 0 to 2
+i = 0 (trying nums[0] = 1)
+Check: used[0] == false? → true == false? → YES, proceed
+
+DO ACTION:
+temp.add(nums[0])     → temp = [1]
+used[0] = true        → used = [T,F,F]
+
+RECURSIVE CALL → Go to CALL 2
+
+CALL 2: permutation(nums, used=[T,F,F], temp=[1])
+Goal Check: temp.size() == 3? → 1 == 3? → NO, continue exploring
+For Loop: i = 0 to 2
+i = 0 (trying nums[0] = 1)
+Check: used[0] == false? → true == false? → NO, skip
+i = 1 (trying nums[1] = 2)
+Check: used[1] == false? → false == false? → YES, proceed
+
+DO ACTION:
+temp.add(nums[1])     → temp = [1,2]
+used[1] = true        → used = [T,T,F]
+
+RECURSIVE CALL → Go to CALL 3
+
+CALL 3: permutation(nums, used=[T,T,F], temp=[1,2])
+Goal Check: temp.size() == 3? → 2 == 3? → NO, continue exploring
+For Loop: i = 0 to 2
+i = 0 (trying nums[0] = 1)
+Check: used[0] == false? → true == false? → NO, skip
+i = 1 (trying nums[1] = 2)
+Check: used[1] == false? → true == false? → NO, skip
+i = 2 (trying nums[2] = 3)
+Check: used[2] == false? → false == false? → YES, proceed
+
+DO ACTION:
+temp.add(nums[2])     → temp = [1,2,3]
+used[2] = true        → used = [T,T,T]
+
+RECURSIVE CALL → Go to CALL 4
+
+CALL 4: permutation(nums, used=[T,T,T], temp=[1,2,3])
+Goal Check: temp.size() == 3? → 3 == 3? → YES!
+🎉 FOUND COMPLETE PERMUTATION!
+res.add(new ArrayList<>(temp))  → res = [[1,2,3]]
+return  → Go back to CALL 3
+
+BACK TO CALL 3: After recursive call returned
+UNDO ACTION (Backtrack):
+temp.remove(temp.size()-1)  → temp = [1,2]  (removed 3)
+used[2] = false            → used = [T,T,F]  (freed up 3)
+
+For loop continues... but i = 2 was last iteration
+→ Exit for loop, return to CALL 2
+
+BACK TO CALL 2: After recursive call returned
+UNDO ACTION (Backtrack):
+temp.remove(temp.size()-1)  → temp = [1]    (removed 2)
+used[1] = false            → used = [T,F,F] (freed up 2)
+
+For loop continues to i = 2...
+i = 2 (trying nums[2] = 3)
+Check: used[2] == false? → false == false? → YES, proceed
+
+DO ACTION:
+temp.add(nums[2])     → temp = [1,3]
+used[2] = true        → used = [T,F,T]
+
+RECURSIVE CALL → Go to CALL 5
+
+CALL 5: permutation(nums, used=[T,F,T], temp=[1,3])
+Goal Check: temp.size() == 3? → 2 == 3? → NO, continue exploring
+For Loop: i = 0 to 2
+i = 0: used[0] = true → Skip
+i = 1 (trying nums[1] = 2)
+Check: used[1] == false? → false == false? → YES, proceed
+
+DO ACTION:
+temp.add(nums[1])     → temp = [1,3,2]
+used[1] = true        → used = [T,T,T]
+
+RECURSIVE CALL → Go to CALL 6
+
+CALL 6: permutation(nums, used=[T,T,T], temp=[1,3,2])
+Goal Check: temp.size() == 3? → 3 == 3? → YES!
+🎉 FOUND COMPLETE PERMUTATION!
+res.add(new ArrayList<>(temp))  → res = [[1,2,3], [1,3,2]]
+return → Go back to CALL 5
+
+Continue This Pattern...
+The algorithm continues this process, systematically exploring every possibility:
+Complete Execution Tree
+Start: temp=[], used=[F,F,F]
+│
+├─ Try 1: temp=[1], used=[T,F,F]
+│  ├─ Try 2: temp=[1,2], used=[T,T,F]
+│  │  └─ Try 3: temp=[1,2,3] → ✅ Save [1,2,3]
+│  │     Backtrack: temp=[1,2], used=[T,T,F]
+│  │  (No more options, backtrack)
+│  │  Backtrack: temp=[1], used=[T,F,F]
+│  │
+│  └─ Try 3: temp=[1,3], used=[T,F,T]
+│     └─ Try 2: temp=[1,3,2] → ✅ Save [1,3,2]
+│        Backtrack: temp=[1,3], used=[T,F,T]
+│     (No more options, backtrack)
+│     Backtrack: temp=[1], used=[T,F,F]
+│  (No more options, backtrack)
+│  Backtrack: temp=[], used=[F,F,F]
+│
+├─ Try 2: temp=[2], used=[F,T,F]
+│  ├─ Try 1: temp=[2,1], used=[T,T,F]
+│  │  └─ Try 3: temp=[2,1,3] → ✅ Save [2,1,3]
+│  │
+│  └─ Try 3: temp=[2,3], used=[F,T,T]
+│     └─ Try 1: temp=[2,3,1] → ✅ Save [2,3,1]
+│
+└─ Try 3: temp=[3], used=[F,F,T]
+   ├─ Try 1: temp=[3,1], used=[T,F,T]
+   │  └─ Try 2: temp=[3,1,2] → ✅ Save [3,1,2]
+   │
+   └─ Try 2: temp=[3,2], used=[F,T,T]
+      └─ Try 1: temp=[3,2,1] → ✅ Save [3,2,1]
+Key Observations from the Dry Run
+1. Systematic Exploration
+
+We try every element in every position
+The nested structure ensures we explore all possibilities
+No permutation is missed, no permutation is repeated
+
+2. State Management
+
+temp builds up during recursion, gets trimmed during backtracking
+used gets marked during recursion, gets unmarked during backtracking
+Perfect symmetry: every DO has a corresponding UNDO
+
+3. The Magic of Backtracking
+When we save [1,2,3], temp=[1,2,3]
+After backtracking, temp=[1,2]
+After more backtracking, temp=[1]
+Now we can build [1,3,2] starting from temp=[1]
+4. Why We Need new ArrayList<>(temp)
+At CALL 4: temp = [1,2,3] → Save this
+At CALL 6: temp = [1,3,2] → Save this
+
+If we saved temp directly (by reference):
+- Both res[0] and res[1] would point to the same temp object
+- Final result would be wrong because temp keeps changing
+5. Call Stack Depth
+
+Maximum depth = length of nums (3 in this case)
+At each level, we're deciding what element goes in that position
+Base case (depth 3) is when we have a complete permutation
+
+Memory State at Key Points
+When First Permutation Found:
+Call Stack: CALL1 → CALL2 → CALL3 → CALL4
+temp: [1,2,3]
+used: [T,T,T]
+res: [[1,2,3]]
+After Backtracking to Try Second Combination:
+Call Stack: CALL1 → CALL2 → CALL5
+temp: [1,3]
+used: [T,F,T]
+res: [[1,2,3]]
+Final State:
+Call Stack: Empty (all calls returned)
+temp: [] (back to original state)
+used: [F,F,F] (back to original state)
+res: [[1,2,3], [1,3,2], [2,1,3], [2,3,1], [3,1,2], [3,2,1]]
+This dry run shows how backtracking elegantly explores the entire solution space by making choices, exploring their consequences, then undoing those choices to explore alternatives.
+*/
+
+
+NOTE: FOR LOOP HI KHATAM HO JAATA HAI, ISLIYE JUST REMOVED ELEMENT(JO KI LAST WALA HOTA HAI), WAPAS SE NHI AA JAATA
+
+
+
+
+
+
+
+
+
+
+Leetcode: 77. Combinations
+
+Given two integers n and k, return all possible combinations of k numbers chosen from the range [1, n].
+
+You may return the answer in any order.
+
+
+
+Example 1:
+
+Input: n = 4, k = 2
+Output: [[1,2],[1,3],[1,4],[2,3],[2,4],[3,4]]
+Explanation: There are 4 choose 2 = 6 total combinations.
+Note that combinations are unordered, i.e., [1,2] and [2,1] are considered to be the same combination.
+Example 2:
+
+Input: n = 1, k = 1
+Output: [[1]]
+Explanation: There is 1 choose 1 = 1 total combination.
+
+Code:
+
+class Solution {
+    List<List<Integer>> res = new ArrayList<>();
+
+    public List<List<Integer>> combine(int n, int k) {
+        int[] nums = new int[n];
+        for(int i = 0; i < n; i++)
+        {
+            nums[i] = i+1;
+        }
+
+        List<Integer> temp = new ArrayList<>();
+        boolean[] used = new boolean[n];
+
+        combination(temp, nums, used, k, 0);
+        return res;
+    }
+
+    public void combination(List<Integer> temp, int[] nums, boolean[] used, int k, int index)
+    {
+        //Goal state
+        if(temp.size() == k)
+        {
+            res.add(new ArrayList<>(temp));     //similar base condition as Permutation question
+            return;
+        }
+
+        //Exploration state
+        for(int i = index; i < nums.length; i++)
+        {
+            if(used[i] == false)
+            {
+                //Action state - do state
+                used[i] = true;
+                temp.add(nums[i]);
+
+                //Recursive call
+                combination(temp, nums, used, k, i+1);
+
+                //Undo state
+                used[i] = false;
+                temp.remove(temp.size()-1);
+            }
+        }
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+Leetcode: 39. Combination Sum
+
+Given an array of distinct integers candidates and a target integer target, return a list of all unique combinations of candidates where the chosen numbers sum to target. You may return the combinations in any order.
+
+The same number may be chosen from candidates an unlimited number of times. Two combinations are unique if the frequency of at least one of the chosen numbers is different.
+
+The test cases are generated such that the number of unique combinations that sum up to target is less than 150 combinations for the given input.
+
+
+
+Example 1:
+
+Input: candidates = [2,3,6,7], target = 7
+Output: [[2,2,3],[7]]
+Explanation:
+2 and 3 are candidates, and 2 + 2 + 3 = 7. Note that 2 can be used multiple times.
+7 is a candidate, and 7 = 7.
+These are the only two combinations.
+Example 2:
+
+Input: candidates = [2,3,5], target = 8
+Output: [[2,2,2,2],[2,3,3],[3,5]]
+Example 3:
+
+Input: candidates = [2], target = 1
+Output: []
+
+
+Constraints:
+
+1 <= candidates.length <= 30
+2 <= candidates[i] <= 40
+All elements of candidates are distinct.
+1 <= target <= 40
+
+
+Code:
+
+package BackTracking;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Scanner;
+
+public class CombinationSum
+{
+    public static void main(String[] args)
+    {
+        Scanner sc = new Scanner(System.in);
+        int n = sc.nextInt();
+        int[] candidates = new int[n];
+        for(int i = 0; i < n; i++)
+        {
+            candidates[i] = sc.nextInt();
+        }
+
+        int target = sc.nextInt();
+        List<List<Integer>> res = combinationSum(candidates, target);
+        System.out.println(res);
+    }
+
+    static List<List<Integer>> res = new ArrayList<>();    //global list of lists to store the possible combinations that adds up to target
+
+    //We have to return all possible combinations of numbers from the array 'candidates' that adds up to the target, same number can be repeated any number of times (avoiding permutations)
+    public static List<List<Integer>> combinationSum(int[] candidates, int target)
+    {
+        //no need of boolean array used[] here as here any element can be visited any number of times
+        List<Integer> temp = new ArrayList<>();     //list to store current possible combination that adds up to target
+        combinations(candidates, target, temp, 0);  //calling the method which will apply backtracking 5 states and do the required work.
+        return res;
+    }
+
+    public static void combinations(int[] candidates, int target, List<Integer> temp, int index)   //return type of void as it is not returning list, rather it is just doing all the works and storing in global list of lists 'res'
+    {
+        //Goal state
+        if(target == 0)
+        {
+            res.add(new ArrayList<>(temp));
+            return;
+        }
+
+        //Exploration state
+        for(int i = index; i < candidates.length; i++)  //we are starting with index to avoid permutations means we don't want to consider for example, [2.3.1] different from [1,3.2], in each recursion call i will get new index value
+        {
+            if(candidates[i] <= target)     //NOTE: must use equal to also as, '<=' as we should allow when candidates[i] == target too.
+            {
+                //Action state - do state
+                temp.add(candidates[i]);
+
+                //Recursion call
+                combinations(candidates, target - candidates[i], temp, i);    //we are passing leftout/reduced target value for that combination, and also we are passing 'i' and not 'i+1' as we can have repeated numbers, and this i will act as new initializer value for the loop;
+
+                //Backtracking/Undo state
+                temp.remove(temp.size()-1); //in backtracking, removing the last added element to try out next element for new combination
+            }
+        }
+    }
+}
+
+
+
+
+
+
+
+
+
+
+Leetcode: 22. Generate Parentheses
+
+Given n pairs of parentheses, write a function to generate all combinations of well-formed parentheses.
+
+Example 1:
+
+Input: n = 3
+Output: ["((()))","(()())","(())()","()(())","()()()"]
+Example 2:
+
+Input: n = 1
+Output: ["()"]
+
+Constraints:
+1 <= n <= 8
+
+well-formed parentheses= Balanced parentheses
+For a parentheses to be well-formed/balanced:
+* It must have equal number of opening "(" and closing ")" parentheses. - For Checking part
+* Closing parentheses must come after Opening parentheses only. - For Building part
+* Number of Closing ")" must always <= opening "(". - For Building part
+* Both open "(" and close ")" must not exceed 'n' value. - For Building part
+
+2 Recursive statements, 1 for ( and 1 for )
+
+Code:
+
+class Solution {
+    List<String> res = new ArrayList<>();
+
+    public List<String> generateParenthesis(int n) {
+        StringBuilder sb = new StringBuilder();
+        parentheses(sb, n, n);  //mutable string, number of opening parentheses req, number of closing parentheses req
+        return res;
+    }
+
+    public void parentheses(StringBuilder sb, int open, int close)
+    {
+        //Goal State
+        if(open == 0 && close == 0)
+        {
+            res.add(sb.toString());
+        }
+
+        //Exploration state
+        if(open > 0) //we add open only when required to add open
+        {
+            //Action
+            sb.append('('); // "("" has first priority
+            //Recursive
+            parentheses(sb, open-1, close);
+            //Undo
+            sb.deleteCharAt(sb.length()-1);
+        }
+
+        //Exploration
+        if(close > 0 && close > open)   //the is not number of parenthese but required number of parentheses, so  only when req number of closing is greater than req number of opening (which means in actual, number of opening is greater than number of closing which SHOULD be.)
+        {
+            //Action
+            sb.append(')');
+            //Recursive
+            parentheses(sb, open, close-1);
+            //Undo
+            sb.deleteCharAt(sb.length()-1);
+        }
+    }
+}
+
+
+
+
+
+Leetcode 51. N-Queens:
+//In N-Queens problem, we have to place N Queens in n rows of the chessboard.
+Obs:
+* 'n' Queens must be placed.
+* Every row must have only 1 Queen.
+* Queens moves.
+
+------//We only need to check 3 directions for each, N, N-W, N-E
+
+
+
+
+
+
+
+
+
+
+Leetcode 37. Sudoku Solver:
+Rules:
+1. Every row must have 1-9 values
+2. Every column must have 1-9 values
+3. Every 3x3 must have 1-9
+
+
+We need to place a number such that it is not attcked by number from same row, same col, same grid box of 3x3
+
+General thing - to keep n = 7 in a 3x3 matrix, (check with  7-1 = 6), position = (6/3, 6%3) = (2,0)
+To find which row and col index, the element will reside, focus on dimension of given 2d array and especially on 'col'
+
+For declaration of 2d array, we give higher importance to col than row as we can declare array as int[][2] but not int[2][]
+as int[][2] = {1,2,3,4}
+as in memory it'll take 4x4 = 16 bytes in a sequential manner so row not mandatory but to differentiate number of elements of a row, it is mandatory to give col dimension.
+
+
+To get the starting index of the box (box row, box col)
+(R/3)*3
+(C/3)*3
+As every box is of 3x3 dim so / by 3

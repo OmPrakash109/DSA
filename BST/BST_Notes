@@ -1,0 +1,38 @@
+BST: Binary Search Tree--
+It is a sorted hierarchical tree data structure where all the left elements of a data/value/node is smaller and all the right elements are of higher values.
+
+l < curr < r
+
+curr will always have higher value than value of it's left nodes and lower than value of it's right nodes
+
+
+Properties of BST:
+
+1. Values of BST are in sorted Ascending order.
+2. Left subtree elements must be less than root and right subtree elements must be greater than root.
+3. Every subtree must also be a BST.
+4. Easier to insert, delete or search element compared to BT.
+5. May contain duplicate values. (dictionaries)
+6. Exception: A tree with zero/one node is considered as BST.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Inorder traversal of BST gives elements in ASCENDING order - leetcode 99

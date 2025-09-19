@@ -1,0 +1,5 @@
+pwd - print working directory - shows current working directory
+
+We know that java is a Compiler type language, so when it compiles a file, it generates a separate file called 'bytecode'
+- so to compile and generate bytecode file, execute command - javac fileName.java
+- to run the bytecode file - run command - java fileName (in VS code) and java fileName.java (in IntelliJ)

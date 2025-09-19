@@ -1,0 +1,229 @@
+Queue - It is a linear data structure with two open ends (where insertion and deletion happens at the different ends)  which follows FIFO principle.
+
+Edge case conditions:
+
+1. Overflow
+2. Underflow
+
+Implemented using:
+1. Array
+2. LinkedList
+3. interface (Collections)
+
+Using LinkedList:-------------****************8
+Queue follows FIFO principle, which means we insert at the back and extract from the front
+so using LinkedList, we can:
+--Insert at tail
+--Delete  from head
+
+Using Collections:------------
+Syntax:
+Queue<collection> object = new LinkedList<>();   [data type is collection as we can store any primary data type, Nodes or any other user-defined data type)
+
+Queue is an interface so can't we instantiated, so we implement it using LinkedList class
+Queue uses default constructor of LinkedList.
+
+Build-ins of Queue DS/interface:
+1. add();   - on overflow condition, it throws exception and we have to manually handle the exception
+2. offer();  - handles exception and on overflow condition it returns 'false' (a boolean value)
+3. remove();  - In underflow condition, i throws execption and we have to manually handle the exception
+4. poll();   - doesn't throw exception and returns a null value
+5. element();   - in underflow condition, throws exception
+6. peek(); - in underflow condition, returns a null value
+
+
+
+1,2 -> for insert(java)/enque(c++)
+3,4 -> for delete(java)/deque(c++)
+5,6 -> for front
+
+2,4,6 -> can handle exception
+
+Leetcode - 232. Implement Queue using Stacks - we write main logic while extraction (pop() and peek()) and directly insert (push()) in Stack 1
+Leetcode - 225. Implement Stack using Queues - we write main logic while insertion (push()) in Queue 1 and directly extract (pop() and peek())
+
+
+
+Expression:
+An expression in programming is a combination of variables, operators and functions that evaluates to a single value.
+e.g.: 7x - 5
+7x - 5 = 2 -> with equality sign, it becomes an equation
+
+Types of Expression:
+1. Infix
+2. Postfix
+3. Prefix
+
+Need:
+1. Compilers and Interpreters   //as in terminals of java/python, we write expression as a+b*c but we can't go from right to left without deleting right part so computer converts them into postfix or prefix for them
+2. Calculators
+3. SQL query processing
+4. RPN embedded systems (Reverse Polished Notation). RPM means postfix expression (Leetcode 150.)
+5. AI and machine learning
+
+
+
+
+Let's consider an example with brackets:
+
+Infix expression:
+(3 + 4) * 5 - 6 / (1 + 2)
+
+1. Infix to Postfix Conversion ------------------
+Step 1: Initialize
+Output: ""
+Stack: []
+
+Step 2: Scan the expression
+(: Push ( to the stack.
+Stack: [(]
+
+3: Add operand to the output.
+Output: 3
+
++: Push + to the stack.
+Stack: [( +]
+
+4: Add operand to the output.
+Output: 3 4
+
+): Pop operators until ( is encountered. Add + to the output and discard (.
+Output: 3 4 +
+Stack: []
+
+*: Push * to the stack.
+Stack: [*]
+
+5: Add operand to the output.
+Output: 3 4 + 5
+
+-: Since - has lower precedence than *, pop * and add it to the output, then push - to the stack.
+Output: 3 4 + 5 *
+Stack: [-]
+
+6: Add operand to the output.
+Output: 3 4 + 5 * 6
+
+/: Push / to the stack because it has higher precedence than -.
+Stack: [- /]
+
+(: Push ( to the stack.
+Stack: [- / (]
+
+1: Add operand to the output.
+Output: 3 4 + 5 * 6 1
+
++: Push + to the stack.
+Stack: [- / ( +]
+
+2: Add operand to the output.
+Output: 3 4 + 5 * 6 1 2
+
+): Pop operators until ( is encountered. Add + to the output and discard (.
+Output: 3 4 + 5 * 6 1 2 +
+Stack: [- /]
+
+Step 3: Pop remaining operators from the stack and add to the output.
+Pop / and -:
+Output: 3 4 + 5 * 6 1 2 + / -
+
+Final Postfix Expression:
+3 4 + 5 * 6 1 2 + / -
+2. Infix to Prefix Conversion
+To convert to prefix, we need to follow the reverse approach:
+
+Reverse the expression.
+
+Convert the reversed expression to postfix.
+
+Reverse the result to get the prefix expression.
+
+Step 1: Reverse the infix expression
+Reversing the original infix expression (3 + 4) * 5 - 6 / (1 + 2) gives:
+(2 + 1) / 6 - 5 * (4 + 3)
+
+Step 2: Convert the reversed expression to postfix
+(: Push to the stack.
+Stack: [(]
+
+2: Add to output.
+Output: 2
+
++: Push to the stack.
+Stack: [( +]
+
+1: Add to output.
+Output: 2 1
+
+): Pop until (. Add + to the output, discard (.
+Output: 2 1 +
+Stack: []
+
+/: Push to the stack.
+Stack: [/]
+
+6: Add to output.
+Output: 2 1 + 6
+
+-: Push to the stack (after popping / because of higher precedence).
+Output: 2 1 + 6 /
+Stack: [-]
+
+5: Add to output.
+Output: 2 1 + 6 / 5
+
+*: Push to the stack.
+Stack: [- *]
+
+(: Push to the stack.
+Stack: [- * (]
+
+4: Add to output.
+Output: 2 1 + 6 / 5 4
+
++: Push to the stack.
+Stack: [- * ( +]
+
+3: Add to output.
+Output: 2 1 + 6 / 5 4 3
+
+): Pop until (. Add + to output, discard (.
+Output: 2 1 + 6 / 5 4 3 +
+Stack: [- *]
+
+Step 3: Pop remaining operators
+Pop * and -.
+Output: 2 1 + 6 / 5 4 3 + * -
+
+Step 4: Reverse the result
+Reversing 2 1 + 6 / 5 4 3 + * - gives the prefix expression:
+- * + 3 4 5 / 6 + 1 2
+
+Final Prefix Expression:
+- * + 3 4 5 / 6 + 1 2
+
+Summary:
+Infix Expression: (3 + 4) * 5 - 6 / (1 + 2)
+
+Postfix Expression: 3 4 + 5 * 6 1 2 + / -
+
+Prefix Expression: - * + 3 4 5 / 6 + 1 2
+
+WHENEVER WE SAY 'UNTIL' MEANS WE DO NOT KNOW NUMBER OF STEPS AND WE ONLY KNOW END CONDITIONS, SO IN SUCH CASES WE USE 'WHILE' CONDITION
+TIP TO UNDERSTAND HOW TO USE IN WHILE CONDITION - JUST THINK OF THE STOPPING CONDITION OF THE WHILE LOOP FIRST, AND THE LOOPING CONDITION WILL BE EXACTLY OPPOSITE OF THIS STOPPING CONDITION
+for e.g. - for a while loop,
+If Stopping condition is - until when stack becomes empty
+then looping condition would be - until stack is not empty
+and WE USE 'AND &&' AMONG THE CONDITIONS SO THAT EVEN IF 1 CONDITION BECOMES FALSE, THE LOOPING SHOULD STOP/TERMINATE
+e.g.-
+
+while(!st.isEmpty() && precedence(ch) <= precedence(infix.charAt(i)) && st.peek() != ')')
+{
+    ...
+    ...
+}
+
+
+
+
+

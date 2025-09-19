@@ -1,0 +1,69 @@
+For Find a path from src to dest question:----------------------------
+
+Om, fantastic question again — and this actually touches on a core difference between recursion for:
+
+✅ Backtracking (like the maze path question)
+
+❌ Path existence checking (like this graph question)
+
+🧠 Why vis[src] = false is not needed here
+Let’s get straight to the reason:
+
+In this graph problem, we’re not exploring all paths.
+We’re just checking if any one path exists from source to destination.
+As soon as we find a valid path, we return true and stop the recursion.
+
+🔍 Your code:
+java
+Copy
+Edit
+vis[src] = true;
+
+for (Edge e : graph[src]) {
+    if (!vis[e.nbr]) {
+        if (hasPath(graph, e.nbr, dest, vis)) return true;
+    }
+}
+return false;
+➡ Once a node is visited, you don’t want to revisit it in this kind of DFS traversal, because:
+
+You’re not looking for all paths.
+
+You’re not backtracking to explore alternate choices from the same node.
+
+Re-visiting a node could cause cycles or infinite recursion.
+
+🧱 Comparison with Maze (Backtracking)
+🔁 In the maze question:
+You want all possible paths.
+
+That means you need to revisit the same cell in other paths, so you must:
+
+Mark as visited when going in
+
+Unmark (i.e., vis[row][col] = false) when coming out
+
+But in this graph problem:
+You're checking: “Can I get from source to destination somehow?”
+
+Once a node is visited, it’s not part of the path anymore
+
+You don’t want to return to that node in other calls → no unmarking required
+
+✅ Rule of Thumb:
+Goal	Should You Unmark Visited?	Why?
+🔍 Check if a path exists (just 1)	❌ No	You stop once you find any path; revisiting not needed
+🧭 Find all paths / ways (like maze)	✅ Yes	You must explore multiple paths including those using same node again
+🧩 Backtracking problems (N-Queens, Sudoku, etc.)	✅ Yes	Need to explore all valid configs, so undo decisions
+🔄 Traversal (BFS/DFS)	❌ No	Standard traversal doesn't require unmarking
+
+🔚 Summary
+In your graph question (hasPath()), you are not backtracking, you're just doing DFS to check for one successful path → so visited stays true.
+
+In maze/path-finding, you must backtrack to try other paths → so you reset visited.
+
+
+
+
+
+

@@ -1,0 +1,61 @@
+ - Class is like a blueprint and it's object is like real word entity which stores the values of its properties (after being allocated memory in the memory block)
+
+ - Class is a User-Defined data type which can store entities of different data types (but limited number)
+
+ - object name gets stored in stack memeory and it points to values all the data members corresponding to that object in the heap memory
+
+  ** STATIC = SHARED
+ - data members' name defined with 'static' keyword are also stored in heap memory and as we know that members defined with static will share same memory for different objects
+ - members defined with static can be accessed directly using Class name (no need to create dedicated object to access its functionalities)
+
+ - non-static members are allocated different memory for different objects (normal thing)
+
+ - constructor: no return type, same name as Class name
+
+ -- Encapsulation :
+   - Wrapping up of data and functions into a single unit
+   - executed when we create a class and create data members and member functions in it
+
+ -- Polymorphism :
+    - when single entity exists in multiple forms
+    - eg. function overloading (real life example - calculator), function overriding
+
+  - Garbage collector - In java, there is no destructor, it automatically deletes objects when use done using garbage - usually deletes if the obj is not used for 7 days
+
+  -- COPY Constructor - when we want to copy all the data of an object, we can directly pass that object as parameter while making new object and in the formation of COPY constructor, write class_Name obj_name like Student(Student obj){}
+
+
+  --Inheritance:
+   - If there are common things between classes then instead of writing it again, we use inheritance
+   - Code Reusability - Remove Duplication - Makes the code Modular - Improves maintainablility
+   - used using keyword - extends
+
+   - Single Inheritance - single child class inherits from single parent class
+   - Multilevel Inheritance - Class C --> Class B --> Class A    |     BMW --> Car --> Vehicle
+   - Hierarchical Inheritance - like a tree
+   - Multiple Inheritance is not possible in java due to ambiguity, so there is Interface in Java
+   - Hybrid Inheritance - Hierarchical + Multilevel
+
+
+
+   - super(value) -  super keyword is used to call parameterized constructor of its parent class from a child class, default constructor is automatically called though if we just write super(), empty parenthesis then also default constructor is called
+   - can use only one super keyword inside a constructor
+
+ -- Method Overriding
+  - when function name is same in parent class and its child class
+  - child class function is prioritized/preferred over parents if same name, when called from obj of child class
+
+-- Abstraction
+ - The way of hiding implementation details from user and showing only necessary features/functionalities
+ - Abstraction is achieved using abstract class and interface and both can't instantiate, they are instantiated using their child class
+ - interface is an abstract class and have 100% data hiding but can instantiate its child class with interface name obj declaration
+ - abstract class defined with keyword 'abstract' can have both method declaration as well as method implementation
+ - abstract methods means methods defined with keyword 'abstract' are defined only inside an abstract class(class with abstract keyword)
+
+ - abstract question are mostly done using interface
+
+
+
+- Multiple inheritance can be achieved using interface as Multiple interfaces, comma separated
+
+- Median - first sort in asc and then middle element

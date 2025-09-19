@@ -1,0 +1,62 @@
+
+ArrayList methods:--------------
+- dynamic array with variable size and store same type of elements in non-contiguous memory allocation
+- have indices like array
+
+ArrayList<Integer> list = new ArrayList<>();
+
+list.add(value)
+list.remove(value)
+list.get(index)
+list.size()
+list.set(index, value) =
+list.clear()
+list.isEmpty()
+System.out.println(Arrays.toString(list.toArray()));
+
+
+HashSet :----------------
+- stores unique values
+- does not have indices
+- stores values as hashing
+- fastest searching process because of hashing (so used for searching using .contains() method)
+
+HashSet<Integer> set = new HashSet<>();
+
+set.add(value)
+set.remove(value)
+set.contains(value)
+set.size()
+set.clear()
+set.isEmpty()
+
+
+forEach loop:
+- used when we don't know the size of the ds
+- works with Array, ArrayList, HashSet and other Collections
+
+
+HashMap :------------
+- used to store values in the form of key-value pairs
+- fast searching for values corresponding to keys
+- used in frequency count qs
+
+HashMap<Integer, String> map = new HashMap<>();
+
+map.put(key, value)
+map.get(key)    //get value corresponding to key
+map.keySet()
+map.value()
+map.entrySet()
+map.size()
+map.isEmpty()
+
+using Map.Entry<Integer, String> : map.entrySet()
+me.getKey()
+me.getValue()
+
+
+
+
+
+

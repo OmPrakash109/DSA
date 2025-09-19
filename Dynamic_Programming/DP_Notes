@@ -1,0 +1,150 @@
+DP - Optimization approach - A technique where an algorithm problem is first broken down into sub-problems, the results are saved,
+and then sub-problems are optimized to find the overall solution.
+
+Or
+
+Optimization of recursion.
+
+Both definitions are important as some problems are solved using 1st def and some are solved using 2nd def.
+
+Two types:
+1. Bottom-up/Tabulation  (TB)
+2. Top-down/Memoization  (MT)
+
+
+Dynamic programming is a computer programming technquire
+
+1D array dp question:
+
+
+2D array dp question:
+
+*
+
+
+
+
+Fractional Knapsack - Greedy Approach- We calculated profit per unit and found max value
+
+0/1 Knapsack - DP Approach - we either choose entirely or ignore entirely (all or none).
+
+Observation from Table of 0/1 knapsack:
+
+If i == 0 or j== 0: dp[i][j] = 0;
+Until j < weight of curr element:
+    dp[i][j] = dp[i-1][j]   //copying from top as it is
+
+Else:
+dp[i][j] = Math.max(dp[i-1][j], p[i] + dp[i-1][j-w[i]])
+            ignore                  choose (current profit +    )
+
+
+
+
+
+
+
+
+
+
+
+Leetcode - 118. Pascal's Triangle
+
+Given an integer numRows, return the first numRows of Pascal's triangle.
+
+In Pascal's triangle, each number is the sum of the two numbers directly above it as shown:
+
+ 
+Example 1:
+Input: numRows = 5
+Output: [[1],[1,1],[1,2,1],[1,3,3,1],[1,4,6,4,1]]
+Example 2:
+Input: numRows = 1
+Output: [[1]]
+
+ 
+Constraints:
+
+
+	1 <= numRows <= 30
+
+My code:
+
+/*
+Optimal approach - DP - Bottom-up(Tabulation) - as we have to repeatedly find value of same things, so we can store their values and use whenever required, hence used DP.
+- First we add '1' to the first row(list) of the pascal trianlge rows(list of lists), as the base case.
+- Then for each subsequent row, first element (0th index element) is by default '1', and next elements until second last are each sum of previous row elements as - jth index value of current row (ith row)  = jth index value of previous row ((i-1)th row) + (j-1)th index value of previous row ((i-1)th row)
+- The last value of each row is also by default '1'.
+*/
+
+class Solution {
+    public List<List<Integer>> generate(int numRows) {
+        List<List<Integer>> ptRows = new ArrayList<>();
+
+        ptRows.add(new ArrayList<>());  //initialized the ArrayList inside List of Lists so we can add value in that list.
+        ptRows.get(0).add(1);   //acts as base case - In Pascal Triangle, first row (0th index row) contains just one value and that is 1.
+
+        for(int i = 1; i < numRows; i++)  //outer for loop runs 'numRows' times to populate each row, and starts from 2nd row (1st index row) as first row (0th index row) has by default only 1 value that is 1.
+        {
+            List<Integer> row = new ArrayList<>();  //current row
+            List<Integer> prevRow = ptRows.get(i-1);    //previous row
+
+            row.add(1);     //first value of any row is '1'.
+
+            for(int j = 1; j < i; j++)      //Inner for loop populates the current row, from 1st index to second last index (thats why just < and not <=) with the previous row values
+            {
+                row.add(prevRow.get(j) + prevRow.get(j-1));     //as for getting current value, we are leverageing already stored previous row values, so this is DP concept.
+            }
+
+            row.add(1);
+
+            ptRows.add(row);
+        }
+        return ptRows;
+    }
+}
+
+
+/*
+How to detect a DP question
+
+There are usually three signs:
+
+Overlapping Subproblems
+If a value you want depends on smaller values that you may need again.
+In Pascal’s triangle, to compute row[i][j], you need:
+row[i-1][j-1]  and  row[i-1][j]
+→ Both of these may also be needed again when building the next rows.
+Example: row[4][2] = row[3][1] + row[3][2] and later when building row[5], you’ll reuse row[4][2].
+
+Optimal Substructure
+A problem’s solution can be built from solutions of subproblems.
+Here, the entire Pascal’s Triangle can be built row by row, using the previous row as the base.
+
+Repetition or Recurrence
+If you can express the problem as a formula involving smaller subproblems.
+Recurrence in Pascal’s Triangle is:
+pt[i][j] = pt[i-1][j-1] + pt[i-1][j]
+
+
+This is a classic DP recurrence.
+Why didn’t you see it as DP at first?
+
+Because Pascal’s Triangle is so simple, many people think of it as a direct math pattern instead of DP.
+But here’s the trick: DP = storing previous results to avoid recomputation. Since we build each row from the last one (instead of recalculating with factorials every time), it qualifies as DP.
+
+Interview Tip: Pattern Recognition
+
+When you get a problem, ask yourself:
+
+Does the value depend on previous smaller values?
+→ If yes, think recurrence.
+
+Will I need those smaller values again?
+→ If yes, think store them = DP.
+
+Can I build the solution bottom-up?
+→ If yes, that’s tabulation DP.
+
+For Pascal’s Triangl → definitely DP.
+*/

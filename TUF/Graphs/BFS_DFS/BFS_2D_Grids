@@ -1,0 +1,44 @@
+Again the core BFS logic is same and just because it is a 2D grid:
+- so Queue will be storing values of type 'Pair' which stores row, col and also time(in this q)
+- so we are having 2D int visited array (int visited array as in this q, for marking an orange as rotten, we put 2 in that cell)
+- and we have to move in 4-adjacent directions, so we use delta arrays for traversing to neighbours. (same in DFS, if we have to make dfs calls from adjacent neighbours, we use delta arrays)
+
+And other logic same as bfs as:
+- first make visited array and Queue
+- seed the Queue and mark visted array
+
+- run while loop till Queue becomes empty
+- poll front of Queue
+- traverse the neighbours of the polled element and if they are not visited (also check other conditions based on question),
+    mark them visited and offer them to Queue.
+
+- And also some extra variables for storing certain things based on the question.
+
+
+
+✅ When to Prefer BFS
+Shortest path / minimum steps → ✅ Always BFS (because BFS explores in layers and guarantees the first time you reach a node is via the shortest path in an unweighted graph).
+Multi-source spreading problems (e.g., rotting oranges, walls and gates) → ✅ BFS (to process layer by layer).
+
+✅ When to Prefer DFS
+Pure region marking / modification (flood fill, surrounded regions, number of islands) → DFS is common because you don’t need shortest paths—just marking connected components.
+DFS is often easier to write recursively for these.
+
+⚠ But it’s NOT a hard rule
+You can use BFS for flood fill too—it works the same, just iteratively.
+Sometimes DFS is avoided if recursion depth is too high (e.g., large grids) → BFS is safer.
+Some shortest-path problems on weighted graphs require Dijkstra’s or A*, not plain BFS.
+
+🧠 Heuristic to Decide
+Is distance/steps the final answer? → ✅ BFS (or Dijkstra if weighted).
+Is the task just to find/mark all connected cells or components? → ✅ DFS or BFS (either is fine—pick what’s simpler or safer for stack depth).
+Do I need to modify/flip values without distance tracking? → DFS (or BFS) works—DFS is just the common default.
+
+💡 Example Contrast
+Shortest path in a maze → BFS.
+Flip all connected 'O's in Surrounded Regions → DFS or BFS.
+Rotting Oranges (multi-source with steps) → BFS.
+Count islands → DFS or BFS.
+So:
+“BFS for shortest distances, DFS or BFS for pure marking/flood fill.”
+Not strictly DFS for modifications—it’s just often chosen.

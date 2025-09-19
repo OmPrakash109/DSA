@@ -1,0 +1,65 @@
+/*
+As it is 0-based graph (as vertices are numbered from 0 to n-1),
+means in main method, we would have defined n ArrayLists (for n vertices) from 0 to n(exclusive)
+as the vertices are numbered from 0 to n-1 so it can be represented by 0th index till n-1th index.
+
+Also as no start node is give so we consider 0 as default start node as it is 0-based graph
+(For 1-based graph, if starting node is not given, we consider 1 as default starting node.)
+*/
+
+
+class Solution {
+    public List<Integer> dfsOfGraph(int V, List<List<Integer>> adj) {
+        List<Integer> dfs_list = new ArrayList<>();
+
+        boolean[] vis = new boolean[V];       //and for 1-based graph, boolean visited array size would be V+1
+
+        dfs(0, adj, vis, dfs_list);     //if start node is not given, then we make first dfs call with 0 if its 0-based graph and with 1 if its 1-based graph.
+        return dfs_list;
+    }
+
+    //method to write dfs recursion logic
+    public void dfs(int startNode, List<List<Integer>> graph, boolean[] vis, List<Integer> dfs_list)
+    {
+        vis[startNode] = true;  //IN DFS, WHENEVER WE MAKE A DFS RECURSION CALL WITH A CURRENT STARTNODE, FIRST WE MARK THE NODE AS VISITED AND ADD IT TO LIST/PRINT IT.
+        dfs_list.add(startNode);
+
+        //traversing the neighbours of the current node
+        for(int nbr : graph.get(startNode))
+        {
+            if(!vis[nbr])
+            {
+                dfs(nbr, graph, vis, dfs_list);   //make recrusion call with unvisited neighbours
+            }
+        }
+    }
+
+
+    public List<Integer> bfsOfGraph(int V, List<List<Integer>> adj) {
+        List<Integer> bfs = new ArrayList<>();
+
+        boolean[] vis = new boolean[V];     //and for 1-based graph, boolean visited array size would be V+1
+        Queue<Integer> q = new LinkedList<>();
+
+        q.offer(0);     //SEEDING - if starting node is not given then in 0-based graph, we offer 0 default in the begining and for 1 based graph we offer 1 by default
+        vis[0] = true;  //if starting node is not given then we mark whatever node we chose as starting node.
+
+        while(!q.isEmpty())
+        {
+            int node = q.poll();    //IN BFS, POLL IT AND ADD TO LIST/PRINT
+            bfs.add(node);
+
+            //traversing the neighbours the current node
+            for(int nbr : adj.get(node))
+            {
+                if(!vis[nbr])
+                {
+                    vis[nbr] = true;    //IN BFS, WHILE CHECKING IF WE CAN VISIT NEIGHOURS, IF IT IS NOT VISITED, WE MARK IT AS VISITED
+                    q.offer(node);
+                }
+            }
+        }
+        return bfs;
+    }
+}
+

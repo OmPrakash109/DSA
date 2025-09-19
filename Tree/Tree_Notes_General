@@ -1,0 +1,15 @@
+Tree: A tree is a hierarchical data structure used to represent the hierarchy of data in a parent-child node relation.
+
+Types of Trees:
+
+1. Binary Tree -> utmost 2 children - every parent will have 2 children at max
+2. BST (Binary Search Tree) ->  Binary Tree where for each Parent, LC < P < RC - means for each node, it's left subtree will have smaller value than the node's value and it's right subtree will have higher value.
+3. Generic Tree (n-array tree) -> for each parent, it can have any number(n) of children.
+4. Tries (K-Array Tree) -> used for Dictionary purpose, where each node will have Value and Boolean - so whenever we reach a Boolean = True, means we reached one of the values(word)
+
+
+Why do we need Tree Data Structure:
+
+
+
+

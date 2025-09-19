@@ -1,0 +1,38 @@
+//Rule 1 - Maximum of all parts we have written
+//Rule 2 - TC does not depend upon constant
+
+//O(1) < O(logn) < O(n) < O(n logn) < O(n^2) < O(n^3) < O(n^4)
+
+//time complexity will be dominated by higher time complexity is lower is there is addition
+
+
+1 sec ----> 10^8 operations can be done
+
+if N = 10^5 and we are doing n^2 operations then there'll be 10^10 operations and it'll throw  TLE Error (Time Limit Exceeded)
+
+for best case out, it should be < 10^7
+so if N = 10^9
+
+
+Space complexity measures how the memory/space required by an algorithm grows as the size of the input increases
+Space is only calculated then data structure is given otherwise it'll be O(1)
+
+Importance of Time complexity in DSA : which algorithm to use
+if N = 10^5
+then we will use O(1) or O(N) or O(NlogN) or O(logN)
+but not O(N^2) or O(N^3) or O(N^4)
+as it will give TLE as it'll become greater than 10^8
+
+
+int[][] arr = new int[n][n]; --> O(n^2)
+int[] arr = new int[n] --> O(n)
+int[] arr = new int[n * n] --> O(n^2)
+String str = ".....n characters" --> O(n)
+
+
+Time complexity depends on
+Space complexity depends on data structure used
+
+Importance of time complexity in DSA:
+if they already give data structure like 2D array in program then its time complexity will be O(1)
+and we create ds on our own then it'll be counted

@@ -1,0 +1,41 @@
+Stack - It is a linear data structure with one open end (where insertion and deletion happen at the same end) which follows LIFO principle.
+
+Basic 3 ways of implementing Stack in Java:
+1. Array
+2. LinkedList
+3. Collection/Class
+
+
+
+---TO KEEP ACCESS OF PREVIOUS VALUE, USE STACK---
+WE USE STACK IN EXPRESSION CONVERSION OR EVALUATION QS AS IN TERMINAL WE CAN'T GO BACK (RIGHT TO LEFT) SO TO WE USE STACK TO STORE AS WE CAN ACCESS PREVIOUS ELEMENTS THAT WE STORED IN STACK
+
+
+~~~~~~~~~~~~~~~String DIGIT TO int DIGIT~~~~~~~~~~~~~~~~~~~ (Used in Leetcode 224. Basic Calculator)
+Logic To Convert a continuous 'String' digits into 'int' digits (using WHILE loop)--------------
+Used in Mathematical Algorithm Concept or Qs where we have to convert double or more continuous digits that are String, to int;;;
+
+int num = 0;
+while(i < str.length() && str.charAt(i) >= '0' && str.charAt(i) <= '9') //if index value is within the bound and is a digit
+{
+    num = num * 10 + (str.charAt(i) - '0');   //subtracting '0' form digit in char form converts it into int form utilizing ASCII values
+    i++;
+}
+//i--; //if the while loop is inside for loop, so we do i-- after while loop as for loop will already do i++ for next iteration
+
+====In this q, we'va to update current character value inside the while loop after advancing i, so we used s.charAt(i) instead of storing it in some char type variable===
+
+e.g. - str = "14"
+initially, num = 0;
+1st iteration, num = 0*10 + '1' - '0' = 0 + 1 = 1
+2nd iteration, num = 1*10 + '4' - '0' = 10 + 4 = 14
+
+The above is mathematical way of doing it that is used in many qs, the same can also be done as:
+
+String n = "";
+while(i < str.length() && str.charAt(i) <= '0' && str.charAt(i) >= '9')
+{
+    n += str.charAt(i);
+    i++;
+}
+//i--; //if the while loop is inside for loop, so we do i-- after while loop as for loop will already do i++ for next iterationint num = Integer.parseInt(n);

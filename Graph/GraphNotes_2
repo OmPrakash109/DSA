@@ -1,0 +1,64 @@
+DSU - Disjoint Sets
+-- used to find:
+- How many components are there in a disconnected graph;
+- If 2 nodes are in the same component.
+- If we can react from node 1 to node 2 (indirectly, if they are in same components)
+- which pair of vertices (edge) is causing loop in tree (=pair with same rootParent)
+
+We solve with 2 steps:
+preStep- make each vertex as single component with each self-parent and size = 1 or rank = 0 initially.
+1. findRootParent(); - to find the root parent of the vertex
+2. Union -> to merge/connect 2 vertices together
+   |- Union by Rank
+   |- Union by size
+
+1. Union by Rank--------------- FIND ROOT PARENTS AND COMPARE THEIR ROOTPARENT's RANKS :::::::::::::::::::::::::::::::::::
+- declare a var 'components' to keep track of the number of components and also declare parent array and rank array;
+- inside constructor, assign number of vertices to components (as initially all vertices are seperate components), define parent array and rank array (with size = no. of vertices) and initially fill parent array values as it's index value as each node is self-parent in the beginning and fill rank array with 0s as initially all are at 0 rank
+- declare a function to findRootParent, with the node/vertex as parameter whose root parent we want to find out
+- declare a function unionByRank, with the 2 nodes/vertices of the edge as parameter whom we want to union by rank, and in there:
+    |- call findRootParent on both vertices to get their root parent (use recursion and do path compression as well means store parent[u] for each call)
+    |- if both of their root parent are equal, means they are in same component, so no need to do union, so we do nothing and return;
+    |- otherwise we move forward and we do components-- (as on merging one vertex with other, number of components decreases by 1)
+    |- then finally we check the rank of their root parents and:
+            |- if rank[rootParent1] < rank[rootParent2], then merge lower rank parent to higher rank parent, i.e, in this case, parent[rootParent1] = rootParent2;
+            |- else if rank[rootParent2] < rank[rootParent1], then we attach rootParent2 to rootParent1 as parent[rootParent2] = rootParent1;
+            |- else if both of the rootParent's rank are equal then we assign any rootParent to any and:
+                    |- we consider any as lower rank - assign it's parent = higher rankParent, as parent[lowerRankParent] = higherRankParent;
+                    |- and increase rank of the considered higher rank parent as rank[higherRankParent]++;
+
+    |- we call unionByRank for the asked/all the pair of vertices
+
+
+ 2. Union by Size-----------------FIND ROOT PARENT AND COMPARE THEIR ROOTPARENT's SIZES :::::::::::::::::::::::::::::::::::::::
+ - EVERYTHING SAME AS UNION BY RANK EXCEPT WE MAKE SIZE ARRAY INSTEAD OF RANK ARRAY AND INITIALIZE IT WITH 1s AND FOR ALL SIZE COMPARISON OF ROOT PARENTS, WE ADD SIZE OF SMALLER SIZE ROOTPARENT TO SIZE OF LARGER SIZE ROOTPARENT (UNLIKE UNION BY RANK, WHERE WE INCREASED RANK OF HIGHER SIZE ROOTPARENT BY 1 ONLY WHEN BOTH PARENT's RANK WERE EQUAL.
+ - declare a variable 'components' as global to keep track of number of components and also size array and parent array as global;
+ - inside constructor (which take no. of vertices as parameter), initialize components with no. of vertices and initialize size array with 1s and initialize parent array with self values
+ - declare findRootParent(int vertex) method of find root parent of passed vertex (through recursion and it does path compression as well)
+ - declare unionBySize(int v1, int v2) method to merge/do union of the passed vertices as:
+    |- first find root parent of both the vertices
+    |- compare the size of both the rootParents and merge smaller size rootParent to larger size rootParent along with adding the size of smaller size rootParent to size of larger size rootParent as:
+        |- if (size[rootParent1] < size[rootParent2])
+           {
+               parent[rootParent1] = rootParent2;
+               size[rootParent2] += size[rootParent1];
+           }
+           else if(size[rootParent2] < size[rootParent1])
+           {
+               parent[rootParent2] = rootParent1;
+               size[rootParent1] += size[rootParent2];
+           }
+           else     //if size of both rootParent are equal then we can consider any as lesser size rootParent, here let's assume size[rootParent2] < size[rootParent1]
+           {
+               parent[rootParent2] = rootParent1;
+               size[rootParent1] += size[rootParent2];
+           }
+
+
+        ---  though as else if and else are same so we can directly write else part (which was not the case in union by rank as there only on same rank we used to increase rank of higher rank rootParent so we had to write it separately)
+
+        |- we call unionBySize for asked/all pair of vertices
+
+
+
+

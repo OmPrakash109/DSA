@@ -1,0 +1,8 @@
+Sliding window problems;
+- optimized approach/algo
+
+- substring and subarray questions
+- min sum/max sum with k size or minimum/maximum subarray
+
+1. Fixed size sliding window - subarray with fixed size
+2. Variable size sliding window - find size with condition

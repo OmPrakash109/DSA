@@ -1,0 +1,15 @@
+similar to HashMap, stores key value pairs but stores the key value in sorted order (though newer java versions like Java 21 and beyond, HashMap uses an internal balanced tree structure (for buckets with many collisions) which can incidentally maintain a seemingly sorted order for small datasets.)
+
+✅ TreeMap in Java:
+TreeMap is a part of the java.util package and it stores key-value pairs in sorted order based on the natural ordering of the keys (or a custom comparator).
+
+📌 Key Features of TreeMap:
+1. Sorted Order: Automatically sorts elements in ascending order by key.
+2. Red-Black Tree: Internally implemented using a Red-Black Tree (a self-balancing binary search tree).
+3. Null Handling:
+    - Keys: ❌ Cannot contain null keys (unlike HashMap).
+    - Values: ✅ Can have null values.
+
+4. Performance:
+    - O(log n) for put(), get(), remove(), and containsKey() operations.
+5. Not Synchronized: It is not thread-safe, so for concurrent access, use Collections.synchronizedMap().

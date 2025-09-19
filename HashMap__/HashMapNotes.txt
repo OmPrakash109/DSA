@@ -1,0 +1,181 @@
+key-value pairs
+TC - O(1)
+
+Types of HashMap(in Java):
+Map<Integer, Integer> map = new HashMap<>();
+
+HashTable - no sorted order
+TreeMap<>() - BST - sorted map
+
+LinkedHashMap - key order depends on insertion, keys are printed in order of their insertion order
+
+prefix[j] - prefix[i] = sum(i+1--j)
+Longest subarray with sum 0 - Hashmap + Element first index     // consider 0 at index -1
+Number of subarray with sum 0 - Hashmap + element's frequency  // handle edge case with 0 as sum, so already put frequency of 0 as 1
+
+
+Types of qs (leetcode medium) - that uses hashmap
+
+Longest subarray - with sum 0, with sum k, with xor k, sum % k = 0 (sum div by k)
+Number of subarray - with sum 0, with sum k, with xor k
+
+HashMap<Integer, ArrayList<Integer>> map = new HashMap<>();
+
+
+longest subarray with sum k - sum-k kaha par sabse pehli baar rakha tha - assume's 0's freq as -1
+number of subarray with sum k -
+
+
+
+
+Q - number of pairs div by k  //special case - num (or num after mod) is 0 then add freq of at prev 0
+
+For numbers greater than k:
+
+Modulus property --
+a % b = (a + b) % b
+e.g. 20 % 50 = (20 + 50) % 50 = 70 % 50 = 20
+
+for -ve numbers-
+-110 % 50 = 40 % 50
+-110 % 50 = -110/50 = -2 * -1 = 2 + 1 = 3
+                                      = 3 * 50 = 150
+                                      = 150 - 110 = 40
+                                      = 40 % 50
+
+
+
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;; WHEN TO USE frequency array[] AND WHEN TO USE HashMap<> ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+🔑 Rule of Thumb
+
+Use a frequency array when:
+
+The input domain (possible characters/numbers) is small, fixed, and well-known.
+
+Example: lowercase English letters (a–z) → only 26 possible values.
+
+Example: digits 0–9 → only 10 possible values.
+
+Example: ASCII characters (128 values) → still manageable.
+
+You want maximum performance (arrays are faster than HashMaps because there’s no hashing, just direct indexing).
+
+Use a HashMap when:
+
+The input domain is large, unknown, or unbounded.
+
+Example: Unicode characters in a string (can be thousands).
+
+Example: Numbers that can range up to 10^9.
+
+Example: General words in a text (word frequency counter).
+
+You can’t directly map values into a small array index.
+
+Apply it to this problem
+
+Constraints: "s consists of only lowercase English letters."
+
+Domain = 26 lowercase letters → small and fixed.
+
+Frequency array works perfectly:
+
+int[] freq = new int[26];
+freq[s.charAt(i) - 'a']++;
+
+
+✅ Array is the optimal choice.
+
+HashMap will also work (and it’s usually the first thing you think of), but it has unnecessary overhead.
+
+🧠 How to train your intuition
+
+Whenever you see “frequency” in a problem, ask:
+
+What is the input domain?
+
+Small & fixed → array
+
+Large or unknown → HashMap
+
+Is there a direct numeric mapping to indices?
+
+Characters like 'a'–'z' → 'c' - 'a' gives index
+
+Digits like 0–9 → just use the digit as index
+
+Otherwise → fallback to HashMap
+
+Examples
+
+First Unique Character in a String (this problem) → array, because only lowercase letters.
+
+Find most frequent element in an integer array (range 1–10^9) → HashMap, because array would be too big.
+
+Check anagram of two strings (only lowercase) → array.
+
+Count frequency of words in a paragraph → HashMap, because domain = unknown words.
+
+✅ So, the way to “know” is:
+👉 Look at constraints & input domain.
+If it’s small & bounded → array.
+If it’s large/unbounded → HashMap.
+
+
+
+
+LeetCode 387. First Unique Character in a String
+
+/*
+ ✅ Why frequency array and not HashMap?
+
+ - Constraint says: "s consists of only lowercase English letters"
+ - That means the character set is small and fixed → only 26 possible chars ('a' to 'z')
+
+ 👉 When to use frequency array:
+    - When the domain is small, fixed, and known in advance
+      Examples:
+        * Counting letters in a word (only 'a'–'z')
+        * Counting digits in a number string (only '0'–'9')
+        * Counting outcomes of dice rolls (1–6)
+      Benefits:
+        1. Direct indexing is O(1) and faster than HashMap lookups
+        2. Space is constant O(1), since array size is fixed (e.g., 26)
+
+ 👉 When to use HashMap:
+    - When the domain is large, unknown, or dynamic
+      Examples:
+        * Counting words in a paragraph (many unique words)
+        * Counting characters in a Unicode string (e.g., emojis, symbols, multilingual text)
+        * Counting frequencies of arbitrary numbers (not restricted to small fixed range)
+      Benefits:
+        1. Works for any domain size
+        2. Flexible, can handle unknown keys on the fly
+*/
+
+
+Code:
+
+class Solution {
+    public int firstUniqChar(String s) {
+
+        int freq[] = new int[26];  // Frequency array for 26 lowercase English letters : freq[0] -> 'a', freq[1] -> 'b', ..., freq[25] -> 'z'
+
+        // Step 1: Count frequency of each character in the string
+        for (int i = 0; i < s.length(); i++) {
+            freq[s.charAt(i) - 'a']++;   // Example: if char = 'c', index = 'c' - 'a' = 2 : Increment frequency of 'c'
+        }
+
+        // Step 2: Find the first character with frequency = 1
+        for (int i = 0; i < s.length(); i++) {
+            if (freq[s.charAt(i) - 'a'] == 1) {
+                return i;  // Return the index of the first unique character
+            }
+        }
+
+        // Step 3: If no unique character exists, return -1
+        return -1;
+    }
+}

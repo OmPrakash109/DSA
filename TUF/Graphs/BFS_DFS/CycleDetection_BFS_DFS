@@ -1,0 +1,48 @@
+
+-------Cycle Detection in Undirected Graph------
+
+Using BFS ---
+- if we visited a neighbour node that is already visited but it is not the parent of current node, that means it has already been touched by some other node, so there is a cycle.
+
+- We write code considering multiple components so that it detects cycle for both connected graph as well as disconnected graph--
+- we say a graph have a cycle, if any of its components have a cycle.
+
+
+Using DFS ---
+- Same logic as of BFS for detecting cycle in undirected graph
+- Only difference is that in BFS, as whole BFS logic is in 1 method, so when we got visited nbr that was not parent, we returned true and this true was returned by whole BFS method and over.
+- But in DFS, we do recursion which calls method inside method so if a method returns returns true, it's calling method must also return true, so for this,
+        inside condition where
+        we check !vis[nbr], instead of just writing dfs(), we check (if dfs() == true), we return true
+
+ - else at last we return false, means no where we got cycle in the graph
+
+
+-------Cycle Detection in Directed Graph--------
+
+The cycle detection logic in Directed graph is different from logic of cycle detection in Undirected Graph.
+
+As in Directed graph, if we get nbr which is already visited and is not parent of current node, that does not mean there is cycle.
+IMPORTANT - ON THE SAME PATH, NODE HAS TO BE VISITED AGAIN, THEN ONLY WE CAY SAY, THERE IS CYCLE IN DIRECTED GRAPH.
+
+OR, ** IF, IN any COMPONENT of GRAPH, while TRAVERSING nbr NODES, we Get a nbr NODE that is vis AS WELL AS pathVis, that means there is a cycle.- so we return true - **
+       *and everywhere we are making dfs calls, we enclose that in if condition, that if dfs() call returns true, then return true so as to pass true to previous node.*
+       *Most imp part - do backtracking for visPath at end of bfs() method, to remove curr node from curr path as control going out of dfs() method means curr node getting out of curr path*
+
+So for this, we take two visited arrays, a visited array 'vis' and a path visited array 'pathVis'.
+
+- First we do like normal DFS call DFS on every node is it not visited (to check for cycle in all components).
+- Then in each DFS call, we first mark node as visited as well as pathVisited saying the node is currently in the same path.
+- Then we traverse the nbrs and call dfs from them is they are not visited and if they are visited then we check:
+        - if they are path visited, if true that means there is a cycle so we return true.
+- IMPORTANT THING - at last of dfs method, we unmark the pathVis for current node, as if we're going out of dfs method for current node,
+   that means we are backtracking to previous/parent/calling node, so this node will no longer be in the same path, so we mark them as false before leaving dfs method.
+|________________________________________________________________________________________________________________________________________________________________________________________________|
+| In traversals in trees and graphs, When we go to the previous node, like we reached a node and there is no node further to traverse so it traverse back to the previous node,                  |
+| This actually means in code,                                                                                                                                                                   |
+| the control has come out of that method called by child node and it has gone to the line where this method was called and that line lies inside the method which was called by the parent node,|
+| so essentially traversing back to the parent note or calling node means going back to the method where that child note was called.                                                             |
+|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+
+
+

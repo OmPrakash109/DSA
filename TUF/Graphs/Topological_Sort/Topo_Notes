@@ -1,0 +1,44 @@
+Topological Sort:
+- linear ordering of vertices such that if there is an edge from u to v, u appears before v in that ordering.
+- only valid on DAG (Directed Acyclic Graph)
+        - not on undirected as if it is undirected then the condition of 'u appears before v' can't be satisfied.
+        - not on cyclic as if it is cycle then also the condition of 'u appears before v' can't be satisfied.
+e.g.
+vertices:
+5 -> 0
+4 -> 0
+5 -> 2
+2 -> 3
+3 -> 1
+4 -> 1
+
+possible topo sort:
+5 4 2 3 1 0
+or
+4 5 2 3 1 0
+
+Topological Sort using DFS ----------------
+- Everything same as normal DFS(considering multiple components), just we use a Stack to get the ordering (Stack stores the topo order in reverse), and at end of dfs() method (last line), we add the current node to Stack, before leaving current dfs call.
+- Adding at last of dfs() means, when we go out of current dfs() call, control goes to dfs call of it's parent node, so essentially we are backtracking.
+- So before backtracking(going back from current node to its calling node), we add the current node to Stack, in that way it gets stored in Reverse topological order.
+- Once all nodes are visited, we transfer all the vertices from Stack to an int Array and return it. (It gets stored in correct topo order as stack stores data in LIFO way).
+
+TC - O(N+E) - normal time complexity of DFS for directed graph
+SC - O(N) + O(N) = O(N)
+
+
+Topological Sort using BFS (Kahn's Algorithm)-----------------
+- Slightly modified version of normal BFS   |  Use indegree, which is number of incoming edges to a node.   | Instead of visited array concept and for adding nbr edge to Queue, we don't check if its visited but whether its indegree is 0 or not.
+- We use Indegree array - which stores the number of incoming edges to each node node.
+
+- SEEDING - Insert all nodes with indegree 0, into the Queue. (as node is indegree 0, means they have 0 incoming edges, means there is no node before them, so they can appear at the start of the topo sort (if there are multiple nodes with indegree 0, then they can appear in any order at start)).
+- Until Queue gets empty, keep popping front of Queue(and that popped element will be in linear ordering (as it had indegree 0, that's why it was offered to Queue at first place)), and add the popped element to a list string topological sort order.
+- And traverse the neighbours of the popped node and reduce their indegree by 1, assuming that as the current popped node is already in linear ordering so we are kinda removing it from graph, so the edge from this node to its neighbours will also disappear, so their indegree will reduce by 1.
+- KEY DIFFERENCE from normal BFS - while traversing neighbours, we reduce their indegree by 1 and if their indegree == 0 then only we add them into the Queue. (so adding into Queue, doesn't depend on visited array but whether its indegree is 0 or not)
+
+- We can find indegree in the beginning by traversing each node(outer loop) and their nbrs(inner for-each loop) and for each nbr, we increase their indegree by 1.
+   This is because, if there is an edge towards neighbours means it is an incoming edge to nbr, so it will count in indegree of that nbr.
+
+
+
+

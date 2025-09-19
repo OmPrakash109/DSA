@@ -1,0 +1,16 @@
+String Pattern Matching Algorithms:
+
+1. KMP Algorithm (knuth-Morris-Pratt)
+2. Z-Alogrithm
+3. Rabin-Karp Algorithm
+
+Heart of KMP: LPS array: Longest Prefix Suffix
+LPS:
+Form an array with length = string length and iterate to get length of prefix which is also a suffix and fill value with it.
+
+
+
+Z-Algorithm:
+To get all the occurances of a pattern in a String
+Z-String and Z-Array
+

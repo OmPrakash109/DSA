@@ -1,0 +1,550 @@
+Two types of Searching:
+
+1. Linear Search - check for key iterating the array one by one.
+- TC - O(n)
+2. Binary Search - check for key by dividing array into half each time until key is found.
+- TC - O(logn)
+
+For Binary Search, The elements must be in Ascending order.
+
+There is this type of Binary Search Also -
+Binary Search on Answers -=============----------------- (l,r,ans)----------------------
+- We apply this when we don't have an array but we have range of possible answers and we can apply binary search in that range to get the correct answer
+Example questions - Finding sqrt() of a number (leetcode 69), Koko eating bananas (leetcode 875)
+
+
+✅ How to Detect a Binary Search on Answer Space Problem
+Binary Search on Answer Space (also called Binary Search on the Solution, or Parametric Search) isn't obvious unless you know what signals to look for. Here’s a checklist that you can follow:
+
+🔍 1. Look for the problem asking for the minimum or maximum of something
+Key phrases:
+
+"What is the minimum number of days..."
+
+"Find the smallest/largest value that satisfies..."
+
+"Determine the maximum number of items you can..."
+
+"Return the minimum possible capacity/speed/threshold..."
+
+💡 These are strong indicators that you're not searching inside the array, but inside a range of answers.
+
+🔍 2. You are not directly searching the input array.
+If you find yourself thinking:
+
+“There is no sorted array.”
+
+“But I still need to optimize a numeric result.”
+
+“I can check if a particular value is feasible using a function...”
+
+Then you’re likely dealing with Binary Search on Answer Space.
+
+🔍 3. You can write a isPossible(mid) / canDo(mid) function.
+Your problem has:
+
+A decision function that tells you if a given answer is valid or invalid.
+
+That decision behaves monotonically:
+
+If it’s possible to make m bouquets in X days, then it’s also possible in X+1, X+2, etc. ✅
+
+Or the reverse: if it's not possible at X, then not at anything smaller.
+
+That means: ✅ Binary search works.
+
+🔍 4. Constraints are too tight for brute force.
+Example:
+
+bloomDay.length <= 1e5
+
+1 <= piles[i] <= 1e9
+
+Brute-forcing all values would timeout.
+
+This usually means you can’t iterate through the answer space linearly, but can do a logarithmic binary search over it.
+
+🔍 5. Range of answer space is clear.
+In Binary Search on Answer Space, you decide the range of answers yourself:
+
+Example:
+
+Min and Max days from bloomDay
+
+1 to max pile size for banana-eating problems
+
+1 to total weights for capacity problems
+
+You’re not using int arr[] like normal BS, but:
+
+java
+Copy
+Edit
+int low = 1;
+int high = maxValuePossible;
+🧠 TL;DR: Questions likely follow this pattern:
+Clue	Interpretation
+"Minimum number of ___ to do ___"	Binary search the smallest valid answer
+"Maximum ___ such that ___"	Binary search for the highest feasible threshold
+You can write a check(mid) function	Strong sign it's answer space search
+No sorted array but ordered result range	Likely parametric search
+Constraints too large for brute force	Pushes toward logarithmic solution
+
+✅ Real Examples from Leetcode:
+Problem	Description	Answer Space
+Minimum Days to Make M Bouquets	Minimum day to form bouquets	Days (1 to max bloomDay)
+Koko Eating Bananas	Minimum speed to finish bananas in time	Speeds (1 to max pile size)
+Capacity to Ship Packages Within D Days	Minimum ship capacity	Capacity (max weight to sum of all)
+Split Array Largest Sum	Minimize the largest sum after splitting array into k subarrays
+
+
+
+
+
+
+
+
+
+
+
+Leetcode 69. Sqrt(x)
+
+Given a non-negative integer x, return the square root of x rounded down to the nearest integer. The returned integer should be non-negative as well.
+
+You must not use any built-in exponent function or operator.
+
+
+	For example, do not use pow(x, 0.5) in c++ or x ** 0.5 in python.
+
+
+ 
+Example 1:
+
+Input: x = 4
+Output: 2
+Explanation: The square root of 4 is 2, so we return 2.
+
+
+Example 2:
+
+Input: x = 8
+Output: 2
+Explanation: The square root of 8 is 2.82842..., and since we round it down to the nearest integer, 2 is returned.
+
+
+ 
+Constraints:
+
+
+	0 <= x <= 231 - 1
+
+
+Code:
+
+/*
+Optimal Approach - Binary Search on Answers - We apply this when we don't have an array but we have range of possible answers and we can apply binary search in that range to get the correct answer
+
+- We will apply binary search on range 1 to x/2 as the square root of x must be present between 1 and half of x.
+- if we find that mid is less than square root of x then we store the mid value in 'ans' as that can be a possible answer as integer part of the square root, and move to right part
+- else if mid is greater than the square root then we directly move to left (and we don't store mid in this case as mid is already greater and can't be an integer part of square root).
+- we continue this this l <= r
+
+*/
+
+class Solution {
+    public int mySqrt(int x) {
+        if(x == 0 || x == 1) return x;  //edge case
+
+        int l = 1, r = x/2; //initializing pointers for checking in between 1 to x/2 for correct answer.
+        int ans = 1;    //initializing answer with 1 as min sq root can be 1 (except 0 that we handled in edge case)
+
+        while(l <= r)
+        {
+            int mid = (l+r)/2;
+
+            if((long)mid*mid <= x)  //typecased mid*mid to long as for long integer it can overflow
+            {
+                ans = mid;  //if mid is <= square root of x, it can be potential integer part of sq root of x, so stored it and moving to right part for further search
+                l = mid + 1;
+            }
+            else
+            {
+                r = mid - 1;    //if mid is > square root of x, it can never be integer part of sq root of x, so directly moving to left part for futher search
+            }
+        }
+        return ans;
+    }
+}
+
+/*
+Notes:
+Multiplying large integers in Java (int * int) can overflow silently.
+Always use (long) casting when squaring values in binary search to stay safe.
+
+Why?
+Java int max value is 2,147,483,647.
+So when mid = 1073697799,
+→ mid * mid = 1,152,921,996,894,407,601 → overflow, wraps around and gives wrong comparison.
+*/
+
+
+
+
+
+
+
+
+
+
+
+Leetcode 875. Koko Eating Bananas
+
+Koko loves to eat bananas. There are n piles of bananas, the ith pile has piles[i] bananas. The guards have gone and will come back in h hours.
+
+Koko can decide her bananas-per-hour eating speed of k. Each hour, she chooses some pile of bananas and eats k bananas from that pile. If the pile has less than k bananas, she eats all of them instead and will not eat any more bananas during this hour.
+
+Koko likes to eat slowly but still wants to finish eating all the bananas before the guards return.
+
+Return the minimum integer k such that she can eat all the bananas within h hours.
+
+ 
+Example 1:
+
+Input: piles = [3,6,7,11], h = 8
+Output: 4
+
+
+Example 2:
+
+Input: piles = [30,11,23,4,20], h = 5
+Output: 30
+
+
+Example 3:
+
+Input: piles = [30,11,23,4,20], h = 6
+Output: 23
+
+
+ 
+Constraints:
+
+
+	1 <= piles.length <= 104
+	piles.length <= h <= 109
+	1 <= piles[i] <= 109
+
+
+Code:
+
+/*
+Optimal Approach - Binary Search on Answers (as Leetcode 69. Sqrt(x))
+- Koko's banana eating speed can be minimum as 1 banana/hr (slowest speed) and maximum as the no. of bananas in a pile with max bananas/hr(fastest speed), so range of k is 1 to max(piles).
+- we will apply binary search in this range, and for each value of the range, we will calculate the total time taken in finishing all bananas of each pile.
+- If the time is <= h, then we will assign that time to 'k' (as that k can be potential answer)and as koko have more time so koko can eat more slowly so we will move to left half to try slower speed
+- If the time is > h, means koko is eating too slowly and can't finish all bananas with that speed so to increase eating speed, we will move to right half
+*/
+
+class Solution {
+    public int minEatingSpeed(int[] piles, int h) {
+        int l = 1;      //initialized left pointer with 1 as koko can have minimum 1 banana per hour
+        int r = max(piles);  //initialized right with pile with max banana as koko can have at max that many bananas per hour
+
+        int k = Integer.MAX_VALUE;;  //initializing k with max value as we have to find min of k
+
+        while(l <= r)
+        {
+            int mid = (l+r)/2;
+            int time = totalTime(piles, mid);  //calculating time it would take koko to finish all bananas with speed = mid
+
+            if(time <= h)   //if with current eating speed, koko can finish early so that eating speed (k) is one potential answer and for checking if we can even slower we'll move in left half
+            {
+                k = mid;      //can directly assign 'mid' to 'k' without comparsion with prev k as k would obviously be smaller next time as we moved in left half
+                r = mid - 1;    //moving in left half to reduce eating speed
+            }
+            else    //if koko is taking more than than 'h' hours means it has to increase it's eating speed(k) so will move to right half
+            {
+                l = mid + 1;    //moving to right half to increase speed
+            }
+
+        }
+        return k;
+    }
+
+
+    //method to calculate the piles with max bananas
+    public int max(int[] piles)
+    {
+        int maxValue = Integer.MIN_VALUE;
+
+        for(int i = 0; i < piles.length; i++)
+        {
+            if(piles[i] > maxValue)
+            {
+                maxValue = piles[i];
+            }
+        }
+        return maxValue;
+    }
+
+    public int totalTime(int[] piles, int mid)
+    {
+        int time = 0;
+        for(int i = 0; i < piles.length; i++)
+        {
+            time += Math.ceil((double)piles[i]/mid);  //Math.ceil() as we want to include that hour also in which koko eats less than k bananas and Most Importantly to get the ceil value, we have to typecast 'int' to 'double'
+        }
+        return time;
+    }
+}
+
+/*
+Dry run for totalTime() Method
+
+consider piles[] = [3,6] and k = 2
+initially time = 0
+for i = 0 - time += Math.ceil(3/2) -- time += Math.ceil(1.5) -- time += 2  -- now time = 0 + 2 = 2
+for i = 1 - time += Math.ceil(6/2) -- time += Math.ceil(3) -- time += 3 -- now time = 2 + 3 = 5
+*/
+
+/*
+All of these are functionally equivalent.
+
+1. time += Math.ceil((double)piles[i] / mid);
+piles[i] is cast to double.
+Since mid is int, the division happens as double/int, which is automatically promoted to double.
+So, result is double.
+
+2. time += Math.ceil((double)piles[i] / (double)mid);
+Both operands are explicitly cast to double.
+double/double = double.
+Same result.
+
+3. time += Math.ceil((double)(piles[i]) / (double)(mid));
+Same as above, just more parenthesis.
+Still double / double.
+
+4. time += Math.ceil(piles[i] / (double)mid);
+Only mid is cast to double.
+int / double = double.
+Same result.
+*/
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Leetcode: 1011. Capacity To Ship Packages Within D Days
+
+A conveyor belt has packages that must be shipped from one port to another within days days.
+
+The ith package on the conveyor belt has a weight of weights[i]. Each day, we load the ship with packages on the conveyor belt (in the order given by weights). We may not load more weight than the maximum weight capacity of the ship.
+
+Return the least weight capacity of the ship that will result in all the packages on the conveyor belt being shipped within days days.
+
+ 
+Example 1:
+
+Input: weights = [1,2,3,4,5,6,7,8,9,10], days = 5
+Output: 15
+Explanation: A ship capacity of 15 is the minimum to ship all the packages in 5 days like this:
+1st day: 1, 2, 3, 4, 5
+2nd day: 6, 7
+3rd day: 8
+4th day: 9
+5th day: 10
+
+Note that the cargo must be shipped in the order given, so using a ship of capacity 14 and splitting the packages into parts like (2, 3, 4, 5), (1, 6, 7), (8), (9), (10) is not allowed.
+
+
+Example 2:
+
+Input: weights = [3,2,2,4,1,4], days = 3
+Output: 6
+Explanation: A ship capacity of 6 is the minimum to ship all the packages in 3 days like this:
+1st day: 3, 2
+2nd day: 2, 4
+3rd day: 1, 4
+
+
+Example 3:
+
+Input: weights = [1,2,3,1,1], days = 4
+Output: 3
+Explanation:
+1st day: 1
+2nd day: 2
+3rd day: 3
+4th day: 1, 1
+
+
+ 
+Constraints:
+
+
+	1 <= days <= weights.length <= 5 * 104
+	1 <= weights[i] <= 500
+
+
+Code:
+
+/*
+Approach - Binary Search on Answers (similar to Leetcode: 875. Koko Eating Bananas but different logic for l and r as well as totalDays calculation)
+- Here the capacity of ship can be in the range of -
+minimum - max weight on conveyor as in order to ship that max weight, the ship must have min weight as that max weight
+maximum - the sum of all the weights, as it can be possible that all weights can be shipped in 1 day (unlike koko q where we can go to next pile only in next hour)
+- Once we know range of possible answers, we will apply binary search on that range and for each mid(which would be our current considered capacity), we will calculate the totalDays it would take to ship all packages with that capacity
+- if the totalDays comes out to be <= allotted days, means that mid can be a potential answer so store that in 'ans' and as we can have more days so we will reduce the capacity by moving into the left half(as in q we are required to find least capacity)
+- else if totalDays comes out to be > allotted days, means the capacity of the ship is low and we have to increase the capacity to ship within allotted days, so we will move to right half
+- once the while loop is executed completely, 'ans' will contain the required least capacity
+*/
+
+class Solution {
+    public int shipWithinDays(int[] weights, int days) {
+        //calculating left and right pointer value for Binary Search answer space (to get range of possible answers)
+        int max = Integer.MIN_VALUE;
+        int sum = 0;
+
+        for(int i = 0; i < weights.length; i++)
+        {
+            if(weights[i] > max) max = weights[i];
+
+            sum += weights[i];
+
+        }
+
+        //applying binary search logic
+        int l = max;    //left pointer starts with the max weight of conveyor belt as that is the min capacity where each weight of conveyor belt can fit in
+        int r = sum;    //right poiner starts with sum of all the weights of conveyor belt as that is the max capacity which can fit it all the weights at once (as unlike koko q, here we can move to next weight within same day if total load than it's capacity, so shipping all at once seems possible, whereas koko couldn't move to next pile in that hour even if there is less bananas than his eating speed in the current pile)
+        int ans = -1;
+        while(l <= r)
+        {
+            int mid = l + (r-l)/2;  //can calculate mid this way also, to avoid possible integer overflow, especially in large inputs
+
+            int totalDays = calcTotalDays(weights, mid);    //calculating total days it would take the ship to ship all packages if it has capacity = mid
+            if(totalDays <= days)   //if total days taken to ship with the current capacity is then the allotted days, means we can have more days so we can reduce the current capacity, but also storing the current capacity as a potential answer
+            {
+                ans = mid;  //storing curr cap as potential ans
+                r = mid - 1;    //moving to left half to reduce capacity
+            }
+            else    //else if total days taken in shipping with curr cap exceeds the allotted days, means we have to increase the capacity
+            {
+                l = mid + 1;    //moving to right half to increase capcity
+            }
+        }
+        return ans;
+    }
+
+    //function to calculate the total days it would take the ship to ship all packages if it has capacity = mid
+    public int calcTotalDays(int[] weights, int capacity)
+    {
+        int daysWithMid = 1;   //as soon as we entered the totalDays() method, our Day 1 started, so initialized days with 1
+        int load = 0;   //when we started the shipping, the ship was having 0 load as beginning weight on Day 1
+        for(int i = 0; i < weights.length; i++)
+        {
+            if(load + weights[i] > capacity)    //if we reach to a point where adding current weight to the ship will exceed it's capacity (causing overload), so we don't add current weight to load and we move to next day with current weight as beginning load for next day (equal '='' weight is allowed)
+            {
+                daysWithMid++; //moving to next day
+                load = weights[i];  //with current weight (that was causing overload) as beginning weight for next day
+            }
+            else
+            {
+                load += weights[i]; //if adding more weight to the ship is not exceeding it's cap, so we can add it
+            }
+        }
+        return daysWithMid;
+    }
+}
+
+
+/*
+Summary
+In Koko, the limiting factor is bananas per hour, and for each pile, we can split it and if we get bananas less then k, we eat and wait for next hour to go to next pile.And as koko can move to next pile only in next hour so the max eating speed of koko will be = max of piles, so we consider range 1 to max(piles).
+
+In Shipping, the limiting factor is weight per day, and each day we can ship multiple packages, but cannot split them. Also as for shipping we don't have to weight for next day for filling remaining load, so we can ship max of all the given weights, So the range is max(weights) to sum(weights).
+*/
+
+
+
+
+
+This is a very important conceptual distinction, and understanding it well helps in solving many binary search-on-answer problems.
+
+🔁 Commonality in Both Problems
+Both problems are of the “binary search on answer” type:
+
+We are not searching in a sorted array.
+
+We are searching in a range of possible answers, not actual data elements.
+
+The trick is to ask: “If I fix a candidate value X, can I finish the job in time/within constraints?”
+
+🥥 Koko Eating Bananas
+Problem: Koko can eat up to k bananas per hour. Each pile takes ceil(pile_size / k) hours. Finish all piles in h hours.
+
+🎯 Goal:
+Find minimum k such that Koko can eat all bananas in ≤ h hours.
+
+🔍 Search Space:
+Min k = 1 (slowest eating speed)
+
+Max k = max(piles) (fastest — just eat whole pile in one hour)
+
+Why max(piles)?
+
+Because no matter how big k is, Koko can eat at most one pile per hour. So if a pile has 1000 bananas, k must be at least 1000 to eat it in 1 hour.
+
+✅ So:
+
+java
+Copy
+Edit
+int l = 1;
+int r = max(piles);
+🚢 Capacity to Ship Packages in D Days
+Problem: Given weights of packages in order, ship all in D days. Each day, can carry max capacity weight. Goal: minimize capacity needed.
+
+🎯 Goal:
+Find minimum capacity such that we can ship all weights in ≤ D days.
+
+🔍 Search Space:
+Min capacity = max(weights)
+
+Because any single package must be shipped fully in one day. So if one package is 10, capacity must be at least 10.
+
+Max capacity = sum(weights)
+
+In worst case, we ship all packages in one day, so capacity must be sum of all weights.
+
+✅ So:
+
+java
+Copy
+Edit
+int l = max(weights);
+int r = sum(weights);
+🔍 Key Differences
+Aspect	Koko Bananas	Shipping Packages
+Unit of Work	One pile per hour	As many as possible per day (until capacity exceeded)
+Must process whole item?	Yes (can't split pile)	Yes (can't split package)
+Min value	1 (can't eat 0 bananas/hour)	max(weights) (can't carry less than the heaviest package)
+Max value	max(piles) (fastest Koko eats)	sum(weights) (carry all in one day)
+Constraint	h hours	D days
+
+✅ Summary
+In Koko, the limiting factor is bananas per hour, and each pile must be eaten in one go, so we consider range 1 to max(piles).
+
+In Shipping, the limiting factor is weight per day, and each day we can ship multiple packages, but cannot split them. So the range is max(weights) to sum(weights).

@@ -1,0 +1,265 @@
+---BINARY TREE----------------
+Node: A Node is a basic unit of data structure - It is a collection unit for different data members and member functions.
+
+Structure or components of Binary Tree:    **Root pointer stores the address of Root node**
+1. Root - pointer which keeps track of where our tree structure is going to start from, means it is a pointer which stores the address of first node of the tree structure (like how we had 'head' pointer in Linked List)
+2. Branches - Address part is responsible for creating branch(imaginary) for us (like how address part was responsible for creating links(imaginary) in linked list)
+3. Nodes: i) Parent. - nodes having at least 1 child to them.
+         ii) Child. - nodes that are to the next hierarchical level to something superior to them.
+        iii) Leaf. - nodes that are the last nodes at the current hierarchy *Q* with 0 number of children. *Q*
+
+Memory representation of a Node in BT:
+
+      ____________________________________________________________
+     |  left (node address)   |   val   |   right( node address)  |
+     |------------------------------------------------------------|
+     |                   (curr node) address                      |
+     |------------------------------------------------------------|
+
+-- Until and unless they explicitly mention it, the first value is root node and the address of the root node will be root pointer.
+e.g. - i/p: 1 2 3 4 5 6 7 -1 -1 -1 -1 -1 -1 -1 -1          (-1 means null, means we reached tail node, means the node will neither have left child nor right child (just like LL, on reaching null means there is no next node) )
+
+                    1
+                  /   \
+                 2      3
+                / \    /  \
+               4   5  6    7
+
+
+NOTE: Just like linked list, the address of the nodes in Binary Tree need not be in a specific order.
+Since we are connecting left and right, so data will be in specific order but not the address of the nodes.
+
+
+To maintain the order of access as it is as input order, means first we will add nodes to 1st created node and then to 2nd created node and so on, so we are going to create a 'Queue' DS to maintain the order of input.
+Or, Bases on the order of creation of Nodes, we must push children, so used Queue.
+Also we are adding in level-order fashion means BFS fashion so obviously we would be required to use Queue data structure to maintain the input order.
+
+
+-----Implementation of Binary Tree---------
+1. Take one input and create a root node.
+2. Create a Queue and add root node within the Queue.
+3. Run a while loop untill the Queue doesn't become empty.     (Trick to get while condition - think of stopping condition of the while loop, so the opposite will be running condition)
+4. Take curr from Queue. (by removing  front element of the Queue)
+5. Take 2 inputs at a time as l and r.
+6. Create Nodes for them.
+7. Add l and r to 'curr' and also add them inside Queue.
+8. Repeat until Queue doesn't become empty.
+
+**Queue is an interface so they cannot be instantiated directly because they interfaces are abstract by nature so they are implemented by LinkedList class for instantiation.
+Queue<Node> q = new LinkedList<>();
+
+
+#######After building the binary tree, to check whether we have build the tree successfully or not so we traverse and print it.#####
+
+-----Tree Traversals (basic)------------------
+1. BFT (Breadth First Traversal) / Level Order Traversal - For Implementation, use 'Queue' DS - as in level order traversal, we don't need to keep track of previous nodes, so no use of stack so no recursion will be used.
+          - print level by level with the precedence of left to right children.
+
+2. DFT (Depth First Traversal)  - For Implementation, use 'Stack' DS - Stack in the sense that we'll be using 'Recursion'   [Using Recursion because: To keep track of previous node so that we can go back to it as in BT, it is one way traversal and on reaching to leaf node, we have to go back also in DFT]
+            |- PreOrder ->  root-left-right  OR   curr->L->R                or it can be root-right-left, if they mentioned output like this
+            |- InOrder  ->   left-root-right   OR   L->curr->R              or it can be right-root-left, if they mentioned output like this
+            |- PostOrder -> left-right-root OR   L->R->curr                 or it can be right-left-root, if they mentioned output like this
+
+
+e.g. - input : 1 2 3 4 5 6 7
+
+       L1->                 1
+                          /   \
+       L2->              2      3
+                        / \    /  \
+       L3->            4   5  6    7
+
+      level order traversal: 1 2 3 4 5 6 7 (similar order as input)
+      preorder traversal: 1 2 4 5 3 6 7 (print every node on its 1st visit itself)
+      inorder traversal: 4 2 5 1 6 3 7 (print every node on its 2nd visit)
+      postorder traversal: 4 5 2 6 7 3 1 (print every node on its last/3rd visit or after printing both its left and right subtree (all children), print its curr node)
+
+
+base case - When my repetition of action/recursion should stop - in case of DFTs, when our 'curr' reaches the null node means we have reached the base case and we should return back to the previous node.
+
+              |------------------------------------------------------------------------------------------------------------|
+              |      -- To retrieve the values of BST (Binary Search Tree) in Sorted order, use 'inorder traversal'.       |
+              |      -- To create a copy of a tree (Serialization), use 'preorder traversal'.                              |
+              |      -- When you want to process child node before parents, use 'postorder traversal'.                     |
+              |      -- When you need to explore all nodes at current level before next, use 'level order traversal'.      |
+              |____________________________________________________________________________________________________________|
+
+
+
+
+
+
+//Leetcode 112 - Path Sum:
+/**
+ * Definition for a binary tree node.
+ * public class TreeNode {
+ *     int val;
+ *     TreeNode left;
+ *     TreeNode right;
+ *     TreeNode() {}
+ *     TreeNode(int val) { this.val = val; }
+ *     TreeNode(int val, TreeNode left, TreeNode right) {
+ *         this.val = val;
+ *         this.left = left;
+ *         this.right = right;
+ *     }
+ * }
+ */
+class Solution {
+    public boolean flag = false;    //global variable flag as we have to use it inside isPathSum() as well as preOrder()
+
+    public boolean hasPathSum(TreeNode root, int targetSum) {
+        preOrder(root, targetSum, 0);   //we made a helper method 'preOrder' as in isPathSum() method, there are only 2 parameters but in recursion we have to pass 3rd parameter also which would be 'currSum' to track the current sum AND we created 'currSum' as parameter as we don't want to initialize currSum for every Recursion call but want to use 'currSum' previous value;
+        return flag;        //and we used perOrder DFT as we have to add sum in 'currSum' on first visit of every node.
+    }
+
+    public void preOrder(TreeNode curr, int targetSum, int currSum)
+    {
+        //base case
+        if(curr == null) return;
+
+        currSum += curr.val;
+        if(curr.left == null && curr.right == null && currSum == targetSum)
+        {
+            flag = true;
+            return;
+        }
+
+        preOrder(curr.left, targetSum, currSum);
+        preOrder(curr.right, targetSum, currSum);
+
+    }
+}
+
+
+
+
+Let’s break it down and focus on the exact part of your confusion — you’re asking:
+
+After going left and adding 2 to currSum (which becomes 3), when we come back and go right and add 3, how does it become 1 + 3 = 4 instead of 3 + 3 = 6?
+
+📌 The Core Concept: Java is Pass-by-Value (even for primitive types)
+In Java, when you call a method and pass an int like currSum, you are passing a copy of the value. So:
+
+When you go left, you pass a currSum of 1, and inside that recursive call it becomes 1 + 2 = 3.
+That 3 is only within the left call.
+When control comes back to the original function call, the value of currSum is still 1 (because int is primitive and passed by value).
+So when you go right, you again start with currSum = 1, and add 3 → it becomes 4.
+No subtraction is required. That's the magic of not modifying the shared state, and using method parameters instead.
+
+🧠 Visualizing Your Example ([1, 2, 3], targetSum = 4)
+Step-by-step Execution Tree:
+
+Start with root (1), currSum = 0 + 1 = 1
+Not a leaf → go left with currSum = 1
+Left node (2), currSum = 1 + 2 = 3
+It’s a leaf → 3 ≠ 4 → return
+Left and right children are null → both return
+Back to root, now go right with currSum = 1 again
+Right node (3), currSum = 1 + 3 = 4
+It’s a leaf → 4 == 4 → flag = true → return
+
+✅ Why No Subtraction Needed?
+Because each recursive call gets its own copy of currSum. It’s not shared or mutated globally. That's why your solution is safe and clean — no backtracking or subtraction is required.
+
+🔁 If You Used a Global currSum (Just for Comparison)
+Let’s say you did something like:
+
+int currSum = 0; // global
+void dfs(TreeNode node) {
+   currSum += node.val;
+   // do work
+   dfs(node.left);
+   dfs(node.right);
+   currSum -= node.val; // you'd need this to backtrack
+}
+
+In that case, because you’re sharing the same currSum for all paths, you’d have to subtract the value when returning back up the tree. That's where backtracking is explicitly needed.
+But your current method avoids that by passing values down recursively instead of sharing state — which is good practice.
+
+✅ Summary of Key Points
+Java passes primitives like int by value — each recursive call gets its own copy of currSum.
+So, no need to subtract or reset manually — it's automatically handled.
+If you were using a global variable for currSum, you'd need to manually backtrack (i.e., subtract).
+
+
+
+
+
+
+
+✅ Your Question (Rephrased):
+If Java passes a copy of primitive values like currSum into each recursive call, and we don’t modify shared state, then why do some problems still require subtracting (backtracking) when recursion returns?
+
+🧠 Short Answer:
+You only need to subtract values when:
+
+You're using shared or global variables (i.e., mutable state)
+
+Or you're modifying a data structure (like a List) in-place and want to "undo" changes as you backtrack
+
+But when you're passing values like currSum as parameters, and not storing anything globally or modifying shared data — you don’t need to subtract anything.
+
+🔄 Let’s Compare Two Cases:
+✅ CASE 1: currSum Passed as a Parameter (Your Code)
+
+void dfs(TreeNode node, int currSum) {
+    currSum += node.val;
+    dfs(node.left, currSum);
+    dfs(node.right, currSum);
+}
+
+currSum is a primitive passed by value
+Changes in recursive calls don’t affect the parent call
+No subtraction/backtracking needed
+✔ Clean and stateless
+
+⚠️ CASE 2: currSum is a Global Variable (or shared class member)
+
+int currSum = 0;
+
+void dfs(TreeNode node) {
+    currSum += node.val;
+
+    dfs(node.left);
+    dfs(node.right);
+
+    currSum -= node.val; // ← backtrack
+}
+
+Now currSum is shared across calls
+You must subtract the node’s value when you go back up the recursion stack to "undo" that addition
+Otherwise, the next branch will start with a wrong (accumulated) sum
+
+❌ If you forget subtraction here, your logic breaks
+
+⚠️ CASE 3: Backtracking with a List (e.g., Finding all root-to-leaf paths)
+
+List<Integer> path = new ArrayList<>();
+
+void dfs(TreeNode node) {
+    path.add(node.val);
+
+    if (node.left == null && node.right == null) {
+        result.add(new ArrayList<>(path));  // clone the path
+    }
+
+    dfs(node.left);
+    dfs(node.right);
+
+    path.remove(path.size() - 1); // ← backtrack
+}
+
+Here, the path list is shared → You need to remove the last node when you return from recursion so that the path is correct for the next branch.
+
+✅ Summary Table
+Situation	Need to Subtract/Backtrack?	Why?
+currSum passed as parameter	❌ No	Each call gets its own copy (primitive)
+Global/shared currSum	✅ Yes	Shared state across recursive calls
+Shared mutable data structure (like List)	✅ Yes	Modifying the same object for all paths
+
+🧠 Takeaway
+Backtracking is only needed when your recursive state is shared across function calls (global or mutable reference types).
+So yes — when you’ve seen code that subtracts values, it's because they're using shared state, and they’re doing manual cleanup to ensure correctness across recursive branches.
+
+

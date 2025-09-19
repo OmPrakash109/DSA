@@ -1,0 +1,161 @@
+In Rat in a Maze problem -
+
+Om, this is an excellent question and shows you're really thinking deeply about recursion and backtracking, which is key to mastering these concepts. Let’s break it down clearly to address why psf (path so far) behaves differently from vis (visited array).
+
+🔁 First, understand the difference: Value vs. Reference
+✅ psf is a String → Immutable, passed by value
+✅ vis is a 2D array → Mutable, passed by reference
+🔍 Why psf gets “automatically” cleaned up:
+Let’s say you do this:
+
+java
+Copy
+Edit
+findAllPaths(maze, row, col, psf + "d", vis);
+This creates a new string each time:
+
+Java strings are immutable, meaning "psf + 'd'" does not modify the original psf.
+
+Instead, it creates a new copy of the string with one extra character and sends that into the new recursive call.
+
+So when the recursive call ends, and control comes back to the previous function, its local psf was never changed—it still holds the original value. No cleanup needed!
+
+Example:
+java
+Copy
+Edit
+String s = "a";
+f(s + "b");   // passes "ab"
+System.out.println(s);  // still prints "a"
+This is exactly what happens in your Find all Paths function.
+
+🧠 But why vis[row][col] needs to be manually undone?
+vis is a 2D boolean array, and arrays in Java are passed by reference.
+
+That means all recursive calls operate on the same shared vis object.
+
+When one call does vis[row][col] = true, everyone else sees it as true unless you manually reset it with vis[row][col] = false.
+
+If we don’t unmark it, other paths won’t explore that cell, even though they should.
+
+Analogy:
+Imagine vis is like a whiteboard everyone shares. If one person marks a cell as visited and doesn’t erase it, others will skip that cell forever—even though their path would have included it.
+
+📝 Summary:
+Item	Type	Passed as	Behavior
+psf	String	by value (immutable)	Each recursion gets a new copy, no need to undo
+vis	boolean[][]	by reference (mutable)	Shared across calls, must manually unmark
+
+✅ What This Means for Backtracking:
+For primitive immutable values (like String, int, etc.): no need to undo.
+
+For shared mutable states (like arrays, lists, sets): you must undo the changes as part of backtracking.
+
+
+
+
+
+
+----------------------------------When to handle manually and when it get handled automatically---------------------------------
+
+Understanding what gets "automatically reset" and what needs manual backtracking is a key skill in recursion, backtracking, and even dynamic programming.
+
+Let’s cover it in three parts:
+
+🔁 1. The Core Principle Recap
+Mutable data (passed by reference) = shared across recursive calls → must be manually restored
+Immutable data (passed by value) = each call gets its own copy → automatically handled
+
+✅ 2. What gets restored automatically (Immutable / Safe)
+Data Type / Structure	Behavior in Recursion	Notes
+int, char, boolean, double, etc.	Passed by value	Local copy per function call
+String	Immutable	"a" + "b" creates a new string
+Integer, Double (Wrapper classes)	Immutable-like behavior	Still passed by reference technically, but behave like value types
+Local variables	Scoped to function	New copy every call
+
+❗But: if you wrap a primitive in an array (e.g. int[] x), it's mutable again!
+
+❗ 3. What you must reset manually (Mutable / Shared)
+Data Type / Structure	Passed as	Manual Reset Needed?	Why?
+int[], boolean[], char[]	Reference	✅ Yes	Same object shared in all calls
+int[][], boolean[][], etc.	Reference	✅ Yes	All recursive calls affect the same memory
+ArrayList, HashSet, LinkedList, etc.	Reference	✅ Yes	Need to undo add/remove
+Map<K,V>, HashMap, TreeMap, etc.	Reference	✅ Yes	Shared across calls unless cloned
+StringBuilder	Reference	✅ Yes	Use sb.deleteCharAt(...) or sb.setLength(...)
+Custom objects	Reference	✅ Yes	Depends on mutability of fields
+
+✅ Good practice: clone or make a copy if you want to isolate changes from recursion.
+
+🔍 4. Examples of Scenarios Where This Matters
+✅ Works Automatically
+1. Subset / Combination Sum (Using String to store path)
+java
+Copy
+Edit
+subsets(nums, idx + 1, path + nums[idx]);
+➡ No need to undo path, since String is immutable.
+
+❗ Needs Manual Backtracking
+2. Backtracking on a Board (like Sudoku, N-Queens)
+java
+Copy
+Edit
+board[row][col] = 1;
+solve(board);
+board[row][col] = 0; // undo change
+➡ You must reset the board, else next paths see the modified state.
+
+3. Permutation with List
+java
+Copy
+Edit
+path.add(nums[i]);
+visited[i] = true;
+
+permute(nums, path, visited);
+
+// backtrack
+path.remove(path.size() - 1);
+visited[i] = false;
+➡ ArrayList and visited[] must be manually reset.
+
+4. StringBuilder in Recursion
+java
+Copy
+Edit
+sb.append('a');
+solve(sb);
+sb.deleteCharAt(sb.length() - 1); // undo
+➡ StringBuilder is mutable.
+
+5. Graph DFS with Visited[]
+java
+Copy
+Edit
+visited[node] = true;
+for (int nei : graph[node]) {
+    if (!visited[nei]) dfs(nei);
+}
+visited[node] = false; // only in multi-path exploration
+➡ In path-finding type questions, visited nodes must be unmarked to allow alternate paths.
+
+🧠 5. Golden Rules to Follow
+✅ Immutable or passed-by-value:
+No need to worry about cleanup.
+
+❗ Mutable or passed-by-reference:
+Do changes → Recurse → Undo changes
+This is the essence of backtracking.
+
+🧰 6. Bonus Tip: Use Cloning if You Don't Want to Undo
+For example, instead of unmarking visited[], you can also do:
+
+java
+Copy
+Edit
+boolean[][] visCopy = new boolean[m][n];
+for(int i = 0; i < m; i++)
+    visCopy[i] = vis[i].clone();
+
+findPaths(maze, x, y, visCopy);
+But it’s slower and uses more memory—backtracking is better when optimized.

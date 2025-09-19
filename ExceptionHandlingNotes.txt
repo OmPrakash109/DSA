@@ -1,0 +1,95 @@
+
+- An exception is an unexpected event that occurs during the program execution, that can terminate the program abnormally.
+
+- There are mainly two types of exception:
+1. Checked Exception - Compile time exception (Handled by compiler), compiler checks this type of exception and doesn't allow us if we don't handle that
+2. Unchecked Exception - Runtime exception - compiler doesn't warn about this type of exception, if it's runtime exception means its our fault
+
+- Commonly occurring Exceptions:
+
+1. NullPointerException - occurs when we try to call a method or access a field on an object that is null.
+2. ArithmeticException - occurs when some illegal arithmetic operation is performed such as dividing by zero.
+3. ArrayIndexOutOfBoundException - Thrown when you try to access an invalid index in an array (either negative or greater than the array's size).
+4. IllegalArgumentException - Thrown when an illegal or inappropriate argument is passes to a method for example if we are supposed to pass String but we passed object
+5. NumberFormatException - occurs when we try to convert a string to a number, but the string doesn't have the appropriate format like "abc" can't be converted to int
+
+
+NullPointerException:
+
+Occurs when you try to call a method or access a field on an object that is null.
+Example:
+String str = null;
+System.out.println(str.length());  // Throws NullPointerException
+
+
+ArrayIndexOutOfBoundsException:
+
+Thrown when you try to access an invalid index in an array (either negative or greater than the array's size).
+Example:
+int[] arr = {1, 2, 3};
+System.out.println(arr[3]);  // Index 3 is out of bounds, size is 3
+
+
+ArithmeticException:
+
+Occurs when an illegal arithmetic operation is performed, such as dividing by zero.
+Example:
+int a = 10;
+int b = 0;
+System.out.println(a / b);  // Division by zero, throws ArithmeticException
+
+
+ClassCastException:
+
+Thrown when you try to cast an object to a class that it's not an instance of.
+Example:
+Object obj = "Hello";
+Integer num = (Integer) obj;  // Throws ClassCastException
+
+
+NumberFormatException:
+
+Occurs when you try to convert a string to a number, but the string doesn't have the appropriate format.
+Example:
+String str = "abc";
+int num = Integer.parseInt(str);  // Throws NumberFormatException
+
+
+IllegalArgumentException:
+
+Thrown when an illegal or inappropriate argument is passed to a method.
+Example:
+Thread t = new Thread();
+t.setPriority(11);  // Throws IllegalArgumentException because valid priorities are from 1 to 10
+
+
+IndexOutOfBoundsException:
+
+Thrown when trying to access a list with an invalid index.
+Example:
+List<String> list = new ArrayList<>();
+list.add("A");
+System.out.println(list.get(1));  // Throws IndexOutOfBoundsException, as only index 0 is valid
+
+
+IllegalStateException:
+
+Thrown when the method is called at an inappropriate time or the object is in an invalid state.
+Example:
+Scanner sc = new Scanner(System.in);
+sc.close();
+sc.nextLine();  // Throws IllegalStateException because the scanner is closed
+
+
+IOException:
+
+Occurs when there is a failure during input or output operations, such as reading from a file that doesn't exist.
+Example:
+FileReader reader = new FileReader("nonexistent.txt");  // Throws IOException if file not found
+
+
+FileNotFoundException:
+
+Subclass of IOException, occurs when a file with the specified pathname is not found.
+Example:
+FileInputStream file = new FileInputStream("nonexistent.txt");  /

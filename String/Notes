@@ -1,0 +1,38 @@
+StringBuilder
+- both are mutable
+- non-synchronized
+- non-thread safe
+- faster
+
+
+StringBuffer
+- both are mutable
+- follows synchronization
+- thread safe
+- slower
+
+
+Thread - sub part of the process (like someone chopping vegetables among many working different things in kitchen) - lightweight process
+
+Consider 2 scenario -
+1. StringBuilder scenario:
+Consider 4 friends went to market without communication/synchronization then there will brings stuff faster but they may bring repeated stuffs
+- so from StringBuilder view, can we say:
+In StringBuilder, the threads work in non-synchronized manner, so they are fast but not not thread-safe as many threads can send request to same process
+
+2. StringBuffer scenerion
+
+
+
+
+
+To convert a char into its ASCII value, typecast the char to int:--------------
+(int)str.charAt(i)
+
+Or if want to store the char ASCII in frequency array starting with 0th index, do:
+str.charAt(i) - 'a'
+
+To convert the ASCII value to its corresponding character, typecast to char after adding 'a':------------------
+(char)(freq[i] + 97)
+
+
