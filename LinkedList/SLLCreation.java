@@ -6,8 +6,8 @@ public class SLLCreation
     public static void main(String[] args)
     {
         Scanner sc = new Scanner(System.in);
-        //as LinkedList is a separate class present outside the main class, so create it's object to access its data members and methods
-        LinkedList ll = new LinkedList();
+        //as LinkedList is a separate class present outside the main class, so create its object to access its data members and methods
+        LinkedList ll = new LinkedList();       //Instantiating the LL class to use its methods
 //        ll.insert(1);
 //        ll.insert(2);
 //        ll.insert(6);
@@ -54,7 +54,7 @@ class LinkedList
             return;
         }
         tail.next = newNode;
-        tail = newNode;
+        tail = newNode;    ////////AFTER POINTING CURRENT TAIL NODE'S next TO NEWLY INSERTED NODE, DON'T FORGET TO POINT TAIL NODE TO NEWLY INSERTED NODE AS TO MOVE TAIL NODE TO LAST NODE//////////////
 
 //        Node temp = head;
 //        while(temp.next != null)

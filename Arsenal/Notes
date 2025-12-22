@@ -1,3 +1,4 @@
+
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;; WHEN TO USE frequency array[] AND WHEN TO USE HashMap<> ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 
 🔑 Rule of Thumb
@@ -5,57 +6,40 @@
 Use a frequency array when:
 
 The input domain (possible characters/numbers) is small, fixed, and well-known.
-
 Example: lowercase English letters (a–z) → only 26 possible values.
-
 Example: digits 0–9 → only 10 possible values.
-
 Example: ASCII characters (128 values) → still manageable.
-
 You want maximum performance (arrays are faster than HashMaps because there’s no hashing, just direct indexing).
 
 Use a HashMap when:
 
 The input domain is large, unknown, or unbounded.
-
 Example: Unicode characters in a string (can be thousands).
-
 Example: Numbers that can range up to 10^9.
-
 Example: General words in a text (word frequency counter).
-
 You can’t directly map values into a small array index.
 
-Apply it to this problem
-
+Apply it to this problem -
 Constraints: "s consists of only lowercase English letters."
-
 Domain = 26 lowercase letters → small and fixed.
 
 Frequency array works perfectly:
-
 int[] freq = new int[26];
 freq[s.charAt(i) - 'a']++;
 
 
 ✅ Array is the optimal choice.
-
 HashMap will also work (and it’s usually the first thing you think of), but it has unnecessary overhead.
 
 🧠 How to train your intuition
-
 Whenever you see “frequency” in a problem, ask:
 
 What is the input domain?
-
 Small & fixed → array
-
 Large or unknown → HashMap
 
 Is there a direct numeric mapping to indices?
-
 Characters like 'a'–'z' → 'c' - 'a' gives index
-
 Digits like 0–9 → just use the digit as index
 
 Otherwise → fallback to HashMap
@@ -63,14 +47,13 @@ Otherwise → fallback to HashMap
 Examples
 
 First Unique Character in a String (this problem) → array, because only lowercase letters.
-
 Find most frequent element in an integer array (range 1–10^9) → HashMap, because array would be too big.
-
 Check anagram of two strings (only lowercase) → array.
-
 Count frequency of words in a paragraph → HashMap, because domain = unknown words.
 
 ✅ So, the way to “know” is:
 👉 Look at constraints & input domain.
 If it’s small & bounded → array.
 If it’s large/unbounded → HashMap.
+
+

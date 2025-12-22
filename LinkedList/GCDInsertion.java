@@ -1,7 +1,7 @@
 package LinkedList;
 
 //After insertion, the list looks like:
-//  curr -> GCD -> temp -> ...
+//  temp1 -> GCD -> temp -> ...
 
 import java.util.Scanner;
 
@@ -61,17 +61,17 @@ class LinkedList2
 
     void gcdInsertion()
     {
-        Node curr = head;
-        Node temp = curr.next;
+        Node temp1 = head;
+        Node temp2 = temp1.next;
 
-        while(temp != null)
+        while(temp2 != null)
         {
-            int value = GCD(curr.val, temp.val);    //calculating gcd of the 2 nodes
+            int value = GCD(temp1.val, temp2.val);    //calculating gcd of the 2 nodes
             Node newNode = new Node(value);         //Creating a node with value as gcd of two nodes
-            newNode.next = temp;                    //inserting new node
-            curr.next = newNode;                    //in between the 2 nodes
-            curr = curr.next.next;                  //Move curr two steps forward (to skip over newly inserted GCD node)
-            temp = temp.next;                       //Move temp one step forward
+            newNode.next = temp1.next;                    //inserting new node
+            temp1.next = newNode;                    //in between the 2 nodes
+            temp1 = temp1.next.next;                  //Move temp1 two steps forward (to skip over newly inserted GCD node)
+            temp2 = temp2.next;                       //Move temp one step forward
         }
     }
 

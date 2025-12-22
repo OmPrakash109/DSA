@@ -16,9 +16,9 @@ public class DeleteMiddleNode
 
         System.out.println("OG LinkedList: ");
         ll.print();
-
-        ll.head = ll.deleteMiddleNode(ll.head);
-        System.out.println("\nLinkedList after deletion of Middle Node: ");
+                                                            ////head is a POINTER VARIABLE
+        ll.head = ll.deleteMiddleNode(ll.head);          //////////IF THE METHOD RETURNS head, THEN WE STORE IT IN ll.head, AND TO ACCESS THE (head) pointer variable OF THE LL USING THE OBJECT WE MADE TO ACCESS THE FIELDS AND METHODS OF LL CLASS////////////////////////////////////////////////////////
+        System.out.println("\nLinkedList after deletion of Middle Node: ");     ////IF THE ABOVE FUNCTION WOULD RETURN A NODE INSTEAD OF HEAD POINTER VARIABLE, THEN WE WOULD STORE IN A VARIABLE OF TYPE "LinkedList.Node"
         ll.print();
     }
 }
@@ -74,7 +74,7 @@ class LinkedList6
             return head;
         }
         Node slow = head;
-        Node fast = head.next.next; //giving fast pointer at one iteration HeadStart, so that when fast reaches end, then slow will be at one position behind middle, so that we can delete the middle node
+        Node fast = head.next.next; //giving fast pointer, a one iteration HeadStart, so that when fast reaches end, then slow will be at one position behind middle, so that we can delete the middle node
 
         while(fast != null && fast.next != null)
         {

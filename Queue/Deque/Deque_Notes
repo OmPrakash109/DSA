@@ -1,0 +1,5 @@
+Deque - Doubly-ended Queue - Allows Insertion and Deletion at/from both the ends.
+- All normal Queue methods work along with additional methods like:
+
+.offerFirst()/.addFirst(), .offerLast()/.addLast(), .pollFirst()/.removeFirst(), .pollLast()/.removeLast()
+dq.peekFirst(), dq.peekLast()

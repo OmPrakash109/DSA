@@ -1,5 +1,14 @@
 ---BINARY TREE----------------
 Node: A Node is a basic unit of data structure - It is a collection unit for different data members and member functions.
+Binary tree is a non-linear hierarchical data structure where each node have at max 2 child nodes.
+
+When we create a node like:
+TreeNode root = new TreeNode(data);
+or
+TreeNode curr = new TreeNode(data);
+
+here, root/curr is the 'node' as well it itself hold the 'address' of self which has .val, .left and .right things, means here 'root'/'curr' holds the address of 'root'/'curr' node.
+So if we pass 'root'/'curr' as parameter, we are passing their address.
 
 Structure or components of Binary Tree:    **Root pointer stores the address of Root node**
 1. Root - pointer which keeps track of where our tree structure is going to start from, means it is a pointer which stores the address of first node of the tree structure (like how we had 'head' pointer in Linked List)
@@ -7,6 +16,23 @@ Structure or components of Binary Tree:    **Root pointer stores the address of 
 3. Nodes: i) Parent. - nodes having at least 1 child to them.
          ii) Child. - nodes that are to the next hierarchical level to something superior to them.
         iii) Leaf. - nodes that are the last nodes at the current hierarchy *Q* with 0 number of children. *Q*
+
+Height of the Tree - Difference between Root node and deepest Child node. (or number of edges from root node to deepest child node)
+Height Difference for a node: Height of left subtree - Height of right subtree OR number of edges on left side(left or right) or left subtree - number of edges on right side(left or right) or right subtree
+
+Types of Binary Tree:
+1. Full Binary Tree - Every node will have either 0 or 2 child nodes.
+2. Complete Binary Tree - It is also a Full Binary Tree, where all levels have 2 child except the second last level(last level will have leftward child) (elements get added level by level)
+3. Perfect Binary Tree - It's also a Complete Binary Tree, where all leaf nodes are at same level.
+4. Balanced Tree: The height difference for every node, is maximum 1.
+    e.g. - AVL Tree (height difference)
+         - Red-black Tree (color differences)
+5. Degenerate or Skewed Binary Tree - All Nodes have maximum child. (grows either in left or right side) - more like a linked list.
+6. BST (Binary Search Tree) - A sorted hierarchical tree data structure where  Each parent node's value is greater than all the node's value that are in its left subtree and lesser than all the node's value that are in its right subtree.
+        - left < parent < right
+        - BST is very efficient for Searching - O(logn)
+        - preorder traversal of BST gives nodes in sorted order of their values.
+
 
 Memory representation of a Node in BT:
 
@@ -30,14 +56,15 @@ NOTE: Just like linked list, the address of the nodes in Binary Tree need not be
 Since we are connecting left and right, so data will be in specific order but not the address of the nodes.
 
 
-To maintain the order of access as it is as input order, means first we will add nodes to 1st created node and then to 2nd created node and so on, so we are going to create a 'Queue' DS to maintain the order of input.
-Or, Bases on the order of creation of Nodes, we must push children, so used Queue.
+As we connect nodes in order of their input, that too in level-wise order(for each node, the next 2 nodes are their child nodes(if there value if not -1/null)),
+ so we are going to create a 'Queue' DS to maintain the order of input.
+Or, Based on the order of creation of Nodes, we must add children, so used Queue.
 Also we are adding in level-order fashion means BFS fashion so obviously we would be required to use Queue data structure to maintain the input order.
 
 
 -----Implementation of Binary Tree---------
 1. Take one input and create a root node.
-2. Create a Queue and add root node within the Queue.
+2. Create a Queue and add root node within the Queue(SEEDING).
 3. Run a while loop untill the Queue doesn't become empty.     (Trick to get while condition - think of stopping condition of the while loop, so the opposite will be running condition)
 4. Take curr from Queue. (by removing  front element of the Queue)
 5. Take 2 inputs at a time as l and r.
@@ -52,10 +79,10 @@ Queue<Node> q = new LinkedList<>();
 #######After building the binary tree, to check whether we have build the tree successfully or not so we traverse and print it.#####
 
 -----Tree Traversals (basic)------------------
-1. BFT (Breadth First Traversal) / Level Order Traversal - For Implementation, use 'Queue' DS - as in level order traversal, we don't need to keep track of previous nodes, so no use of stack so no recursion will be used.
+1. BFS Tree Traversal Technique/ Level Order Traversal - For Implementation, use 'Queue' DS - as in level order traversal, we don't need to keep track of previous nodes, so no use of stack so no recursion will be used.
           - print level by level with the precedence of left to right children.
 
-2. DFT (Depth First Traversal)  - For Implementation, use 'Stack' DS - Stack in the sense that we'll be using 'Recursion'   [Using Recursion because: To keep track of previous node so that we can go back to it as in BT, it is one way traversal and on reaching to leaf node, we have to go back also in DFT]
+2. DFT (Depth First Traversal)  - For Implementation, use 'Stack' DS - Stack in the sense that we'll be using 'Recursion'   [Using Recursion because: To keep track of previous node so that we can go back to it as in BT, it is one way traversal and on reaching to leaf node, we have to go back also in DFS]
             |- PreOrder ->  root-left-right  OR   curr->L->R                or it can be root-right-left, if they mentioned output like this
             |- InOrder  ->   left-root-right   OR   L->curr->R              or it can be right-root-left, if they mentioned output like this
             |- PostOrder -> left-right-root OR   L->R->curr                 or it can be right-left-root, if they mentioned output like this
@@ -75,7 +102,7 @@ e.g. - input : 1 2 3 4 5 6 7
       postorder traversal: 4 5 2 6 7 3 1 (print every node on its last/3rd visit or after printing both its left and right subtree (all children), print its curr node)
 
 
-base case - When my repetition of action/recursion should stop - in case of DFTs, when our 'curr' reaches the null node means we have reached the base case and we should return back to the previous node.
+base case - When should my repetition of action/recursion should stop - in case of DFS traversals, when our 'curr' reaches the null node means we have reached the base case and we should return back to the previous node.
 
               |------------------------------------------------------------------------------------------------------------|
               |      -- To retrieve the values of BST (Binary Search Tree) in Sorted order, use 'inorder traversal'.       |

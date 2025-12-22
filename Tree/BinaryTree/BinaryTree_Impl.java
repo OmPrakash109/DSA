@@ -31,31 +31,32 @@ public class BinaryTree_Impl
         int val = sc.nextInt();
         TreeNode root = new TreeNode(val);
 
-        Queue<TreeNode> q = new LinkedList<>();
-        q.offer(root);
+        Queue<TreeNode> q = new LinkedList<>();     //As Queue store nodes of tree, so it will store value of type TreeNode
+        q.offer(root);      //SEEDING
 
         while(!q.isEmpty())
         {
             TreeNode curr = q.poll();
             int l = sc.nextInt();
-            if(l != -1)
+            if(l != -1)     //only if first next input is not -1(null), add it as left child node of current node
             {
                 TreeNode le = new TreeNode(l);
-                curr.left = le;
-                q.offer(le);
+                curr.left = le;     //adding first newly created node as curr node's left child node
+                q.offer(le);        //adding first newly created node into Queue also, so as it can have its child as well in future(if provided as input)
             }
 
             int r = sc.nextInt();
-            if(r != -1)
+            if(r != -1)     //only if second next input is not -1(null), add it as right child node of curr node
             {
                 TreeNode ri = new TreeNode(r);
-                curr.right = ri;
-                q.offer(ri);
+                curr.right = ri;    //adding second newly created node as curr node's right child
+                q.offer(ri);        //adding second newly created node into Queue also, so that it can have its child as well in future(if provided as input)
             }
         }
     }
 }
 
+//class to define the structure of tree nodes
 class TreeNode
 {
     int data;
@@ -67,3 +68,55 @@ class TreeNode
         this.right = null;
     }
 }
+
+
+//import java.util.Scanner;
+//import java.util.Queue;
+//import java.util.LinkedList;
+//
+//public class BinaryTree_Impl
+//{
+//    public static void main(String[] args)
+//    {
+//        Scanner sc = new Scanner(System.in);
+//        //taking first value and making root node with it
+//        int val = sc.nextInt();
+//        TreeNode root = new TreeNode(val);
+//
+//        //offering root node into Queue
+//        Queue<TreeNode> q = new LinkedList<>();
+//        q.offer(root);      //Seeding
+//
+//        while(!q.isEmpty())
+//        {
+//            TreeNode curr = q.poll();       //polling front of queue
+//            int l = sc.nextInt();       //taking next value and if it's not -1, we create a node with it
+//            if(l != -1)
+//            {
+//                TreeNode le = new TreeNode(l);
+//                curr.left = le;     //connecting first next value as popped node's left child node
+//                q.offer(le);        //then offering it to the Queue so that we can add its child node (if input)
+//            }
+//
+//            int r = sc.nextInt();
+//            if(r != -1)
+//            {
+//                TreeNode ri = new TreeNode(r);
+//                curr.right = ri;        //connecting second next value as popped node's right child node
+//                q.offer(ri);
+//            }
+//        }
+//    }
+//}
+//
+//class TreeNode
+//{
+//    int data;
+//    TreeNode left, right;
+//    TreeNode(int data)
+//    {
+//        this.data = data;
+//        this.left = null;
+//        this.right = null;
+//    }
+//}

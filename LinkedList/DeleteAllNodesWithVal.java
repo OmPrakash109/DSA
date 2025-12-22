@@ -72,6 +72,13 @@ class LinkedList12
     void deleteAllNodesWithValue(int val)
     {
         Node temp = head;
+
+        //if head node value is also value then we first delete head node, and then move to below logic, which checks node for 'val' from 2nd node onwards
+        if(head.val == val)
+        {
+            head = head.next;
+        }
+        
         while(temp.next != null)        //iterating till last node for searching for val to delete it. If value is found delete it then and there, else move to next node.
         {
             if(temp.next.val == val)        //we move to one node before node with value = val, so that we can delete it

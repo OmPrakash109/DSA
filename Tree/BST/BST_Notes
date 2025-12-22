@@ -1,6 +1,9 @@
-It is a sorted hierarchical tree data structure where all the left elements of a data/value/node is smaller and all the right elements are of higher values.
+BST (Binary Search Tree) - A sorted hierarchical tree data structure where  Each parent node's value is greater than all the node's value that are in its left subtree and lesser than all the node's value that are in its right subtree.
+        - left < parent < right
+        - BST is very efficient for Searching - O(logn)
+        - preorder traversal of BST gives nodes in sorted order of their values.
 
-    l < curr < r
+     l < curr < r
 
 Properties of BST:
 
@@ -12,6 +15,5 @@ Properties of BST:
 6. Exception: A tree with zero/one node is considered as BST.
 
 ********** To get the sorted ascending order node values -> Inorder Traversal of BST**************
-
 
 

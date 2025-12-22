@@ -14,11 +14,12 @@ And other logic same as bfs as:
 
 - And also some extra variables for storing certain things based on the question.
 
-
+-----In Grid Problems, While solving through BFS or DFS, we mainly play with row anc column numbers of the grid.--------
 
 ✅ When to Prefer BFS
 Shortest path / minimum steps → ✅ Always BFS (because BFS explores in layers and guarantees the first time you reach a node is via the shortest path in an unweighted graph).
 Multi-source spreading problems (e.g., rotting oranges, walls and gates) → ✅ BFS (to process layer by layer).
+Can also include qs where grid vales are modified by there shortest dis/min steps is to be found, so.
 
 ✅ When to Prefer DFS
 Pure region marking / modification (flood fill, surrounded regions, number of islands) → DFS is common because you don’t need shortest paths—just marking connected components.

@@ -26,6 +26,8 @@ So for this, we take two visited arrays, a visited array 'vis' and a path visite
 | the control has come out of that method called by child node and it has gone to the line where this method was called and that line lies inside the method which was called by the parent node,|
 | so essentially traversing back to the parent note or calling node means going back to the method where that child note was called.                                                             |
 |------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+
+pre-hint-for-qs-[WHENEVER THERE IS QUESTION INVOLVING CYCLE DETECTION IN DIRECTED GRAPH, APPLY CYCLE DETECTION IN UNDIRECTED GRAPH USING BFS WHICH USES TOPOLOGICAL SORT USING BFS/KAHN'S ALGORITHM,  as it doesn't only detects cycle but also gives topological order of vertices.]
 */
 
 import java.util.ArrayList;

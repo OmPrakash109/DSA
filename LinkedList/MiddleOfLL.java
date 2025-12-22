@@ -16,8 +16,8 @@ public class MiddleOfLL {
             ll.insert(Integer.parseInt(input[i]));
         }
 
-        LinkedList5.Node middleNode = ll.middleNode();
-        System.out.println("The middle node of the linked list is: " + middleNode.val);
+        LinkedList5.Node middleNode = ll.middleNode();          ////AS THE METHOD RETURNS A NODE, SO WE STORE IT IN A VARIABLE OF type "LinkedList.Node",
+        System.out.println("The middle node of the linked list is: " + middleNode.val);   //// as essentially it is of type "Node" but this user-defined type "Node" class is defined inside the "LinkedList" class, so we have to call that way//////
     }
 }
 
@@ -64,7 +64,7 @@ class LinkedList5
 
     Node middleNode()
     {
-        Node slow = head;
+        Node slow = head;       //both slow and fast pointer, initially points to head node
         Node fast = head;
         while(fast != null && fast.next != null)
         {

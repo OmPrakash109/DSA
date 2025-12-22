@@ -20,10 +20,14 @@ Using DFS ---
 
 -------Cycle Detection in Directed Graph--------
 
+pre-hint-for-qs-[WHENEVER THERE IS QUESTION INVOLVING CYCLE DETECTION IN DIRECTED GRAPH, APPLY CYCLE DETECTION IN UNDIRECTED GRAPH USING BFS WHICH USES TOPOLOGICAL SORT USING BFS/KAHN'S ALGORITHM,  as it doesn't only detects cycle but also gives topological order of vertices.]
+
 The cycle detection logic in Directed graph is different from logic of cycle detection in Undirected Graph.
 
 As in Directed graph, if we get nbr which is already visited and is not parent of current node, that does not mean there is cycle.
 IMPORTANT - ON THE SAME PATH, NODE HAS TO BE VISITED AGAIN, THEN ONLY WE CAY SAY, THERE IS CYCLE IN DIRECTED GRAPH.
+
+Using DFS ---------------
 
 OR, ** IF, IN any COMPONENT of GRAPH, while TRAVERSING nbr NODES, we Get a nbr NODE that is vis AS WELL AS pathVis, that means there is a cycle.- so we return true - **
        *and everywhere we are making dfs calls, we enclose that in if condition, that if dfs() call returns true, then return true so as to pass true to previous node.*
@@ -44,5 +48,21 @@ So for this, we take two visited arrays, a visited array 'vis' and a path visite
 | so essentially traversing back to the parent note or calling node means going back to the method where that child note was called.                                                             |
 |------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 
+
+
+Using BFS ---------------------;;;;;;
+In DFS implementation of cycle detection in directed graph, we used 'vis' and 'pathVis' array and during backtracking(end of dfs method), we used to reset the 'pathVis'.
+But in BFS there is nothing like recursion and backtracking,
+So, we use Kahn's algorithm, which is Topological sort implementation using BFS. (TBKI)
+
+Code in Graphs/Topological_Sort.
+
+Solved using Kahn's Algorithm logic or Topological Sort using BFS which is applied on DAG(Directed Acyclic Graph).
+If we are able to Generate Topo Sort, that means there is no cycle and if we are not able to generate Topo Sort, that means there is cycle in the graph.
+
+As we know Topological sort is not possible on Cyclic graph but we'll still try to apply it on it for cycle detection using BFS.
+If the Topo Sort comes out to be exactly having N or V elements, then we can say it is DAG,
+But if Topo Sort has anythings lesser than N or V elements then that means there is Cycle in the graph.
+This would happend as, due to presence of cycle, the indegree of nbr won't become 0 and hence won't be pushed to Queue, and becomes empty early on without accumulating every node. So Topo sort not possible in graphs with cycle.
 
 

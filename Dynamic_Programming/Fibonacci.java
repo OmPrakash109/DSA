@@ -21,7 +21,7 @@ public class Fibonacci
 
     public static int fib(int n)
     {
-        if(dp[n] != -1) //fib(n) already calculated and stored in memory so directly extract from memory instead of splitting in fib(n-1) and fib(n-2)
+        if(dp[n] != -1) //THIS IS THE MOST IMPORTANT PART, IF A VALUE IS ALREADY CALCULATED, DIRECTLY RETURN IT - fib(n) already calculated and stored in memory so directly extract from memory instead of splitting in fib(n-1) and fib(n-2)
         {
             return dp[n];   //memoization technique
         }

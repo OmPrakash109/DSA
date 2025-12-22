@@ -15,8 +15,8 @@ public class ReversingLL
         System.out.println("OG LL: ");
         ll.print();
 
-        ll.head = ll.reversedLL(ll.head);
-        System.out.println("\nReversed LL: ");
+        ll.head = ll.reversedLL(ll.head);           ////The method returns the head pointer variable, so we are storing it in a head pointer variable
+        System.out.println("\nReversed LL: ");      //// and as it is defined inside the 'LinkedList' class, so we have to access it using its object which is 'll'
         ll.print();
     }
 }

@@ -62,6 +62,7 @@ class LinkedList9
         print(head.next);
     }
 
+    //printing LL in reverse order using Recursion, it is easy to print LL in rev using Recursion as, first we can store all nodes, and then start printing before end of recursion call(while backtracking)
     void revPrint(Node head)
     {
         if(head == null) return;        //base case

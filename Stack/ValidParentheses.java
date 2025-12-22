@@ -3,7 +3,7 @@ package Stack;
 import java.util.Scanner;
 import java.util.Stack;
 
-public class ValidParentheses
+public class  ValidParentheses
 {
     public static void main(String[] args)
     {

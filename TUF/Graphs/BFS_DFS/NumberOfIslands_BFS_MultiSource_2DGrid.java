@@ -14,6 +14,8 @@ Number of Islands = number of connected components in 2D matrix/grid(not adjacen
 
 - Also in this question Queue will store the Pair of values as (row, column) so we made a type/class 'Pair' for this.
 Note - In this question, the neighbouring lands of a land are the lands adjacent to it horizontally or vertically as mentioned in the question AND NOT diagonally.
+
+-----------In Grid Problems, While solving through BFS or DFS, we mainly play with row anc column numbers of the grid.----------
 */
 
 import java.util.LinkedList;

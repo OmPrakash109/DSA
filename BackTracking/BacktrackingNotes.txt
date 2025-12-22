@@ -1,0 +1,2 @@
+Backtracking = Recursion + All possible conditions
+- jab bhi hum recursion me wapas jaate hain, isi phenomena ko backtracing kehte hain

@@ -36,3 +36,45 @@ Space complexity depends on data structure used
 Importance of time complexity in DSA:
 if they already give data structure like 2D array in program then its time complexity will be O(1)
 and we create ds on our own then it'll be counted
+
+
+Time Complexity and Space Complexity Calculation-----------
+
+1. Main method is usually ignored
+When they ask time complexity (TC) or space complexity (SC), they mean the function or algorithm you wrote, not the main() method or boilerplate code for reading input/printing output.
+Reason: The interviewer/OA is testing how efficiently your algorithm works, not how fast you can read input.
+
+Example:
+
+public class Solution {
+    public int[] sortArray(int[] arr) {  // Focus only on this
+        PriorityQueue<Integer> pq = new PriorityQueue<>();
+        for (int num : arr) pq.offer(num);  // O(n log n)
+        for (int i = 0; i < arr.length; i++) arr[i] = pq.poll();  // O(n log n)
+        return arr;
+    }
+
+    public static void main(String[] args) {  // Ignore this for TC/SC
+        Scanner sc = new Scanner(System.in);
+        int n = sc.nextInt();
+        int[] arr = new int[n];
+        for (int i = 0; i < n; i++) arr[i] = sc.nextInt();
+        System.out.println(Arrays.toString(new Solution().sortArray(arr)));
+    }
+}
+
+TC: O(n log n) → only the function sortArray()
+SC: O(n) → only the extra space used in sortArray() (the PriorityQueue)
+The main() method is just testing/reading input; its loops don’t count unless they are part of the algorithm itself.
+
+2. When do you consider extra code?
+
+Only if the interviewer explicitly says something like:
+“Consider the entire program, including input reading, in your analysis.”
+Very rare. Usually, you analyze only the algorithmic part.
+
+3. Key takeaway
+
+Focus on your function/method.
+Ignore boilerplate like main() or I/O when reporting TC/SC in interviews or OAs.
+Count loops, recursion, and extra data structures inside your algorithm.

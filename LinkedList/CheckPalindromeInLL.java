@@ -78,10 +78,10 @@ class LinkedList7
             fast = fast.next.next;
         }
 
-        Node h2 = slow; //h2 will be head of 2nd reversed LL
+        Node revHead = slow; //h2 will be head of 2nd reversed LL
 
         //2. Reverse the second half of LL - using 3 pointers approach (Node prev = null, curr = head, temp = null;)
-        Node prev = null, curr = h2, temp = null;
+        Node prev = null, curr = revHead, temp = null;
         while(curr != null)
         {
             temp = curr.next;
@@ -90,14 +90,16 @@ class LinkedList7
             curr = temp;
         }
 
-        h2 = prev;  //as in 3 pointers approach, prev acts as head as it points to headnode of reversed LL, so we stored prev address into h2 address
+        revHead = prev;  //as in 3 pointers approach, prev acts as head as it points to head node of reversed LL, so we stored prev address into h2 address
 
         //3. Compare the individual elements of the first half of LL with Reversed second half of LL
-        while(h2 != null)
-        {
-            if(head.val != h2.val) return false;
-            head = head.next;
-            h2 = h2.next;
+        Node temp1 = head;
+        Node temp2 = revHead;
+        while(temp2 != null)        //we are running util temp2 goes out of revered half, the first half will also point to 3 in 3rd iteration (for 1 2 3 2 1), as we are not splitting/breaking the list, left 2 would still point to 3(as it has 3's reference in its next pointer variable)
+        {                                                   // so list become like this: 1 -> 2 -> 3 <- 2 <- 1, where 3 points to null
+            if(temp1.val != temp2.val) return false;
+            temp1 = temp1.next;
+            temp2 = temp2.next;
         }
         return true;
     }

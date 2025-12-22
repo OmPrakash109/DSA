@@ -1,0 +1,14 @@
+In java, PriorityQueue uses min heap----
+
+PriorityQueue<Integer> minHeap = new PriorityQueue<>();
+
+For making it work like max heap, we can use Collections.reverse() -----
+
+PriorityQueue<Integer> maxHeap = new PriorityQueue<>(Collections.reverseOrder());
+
+
+For questions where we have find kth largest/smallest(closest to origin), we can use PriorityQueue,
+For Kth largest - use minHeap
+For Kth smallest - use maxHeap
+
+

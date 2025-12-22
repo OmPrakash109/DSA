@@ -59,7 +59,7 @@ class Stack
     {
         //For popping value from the stack, we check for Underflow condition
         if (top == -1) {
-            System.out.println("Stack is emtpy.");
+            System.out.println("Stack is empty.");
             return -1;
         }
 

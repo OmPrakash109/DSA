@@ -65,8 +65,8 @@ public class CycleDetection_UG_BFS
         while(!q.isEmpty())
         {
             Pair pair = q.poll();
-            int currNode = pair.first;
-            int parentNode = pair.second;
+            int currNode = pair.row;
+            int parentNode = pair.col;
 
             //traversing the neighbours the currentNode
             for(int nbr : graph.get(currNode))
@@ -88,11 +88,11 @@ public class CycleDetection_UG_BFS
 
 class Pair
 {
-    int first, second;
-    public Pair(int first, int second)
+    int row, col;
+    public Pair(int row, int col)
     {
-        this.first = first;
-        this.second = second;
+        this.row = row;
+        this.col = col;
     }
 }
 

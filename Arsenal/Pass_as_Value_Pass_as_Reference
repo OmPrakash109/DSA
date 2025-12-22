@@ -1,0 +1,52 @@
+1️⃣ Primitive data types (int, char, double…)
+
+When you pass a primitive to a method, Java copies the value.
+The method works on the copy, so changes do not affect the original variable.
+
+Example:
+
+void modifyInt(int x) {
+    x = x + 10;  // only modifies the copy
+}
+
+int a = 5;
+modifyInt(a);
+System.out.println(a); // prints 5, not 15
+
+
+✅ Primitive = pass by value, changes do not persist.
+2️⃣ Objects / Non-primitives (List, TreeNode…)
+
+When you pass an object, Java still passes by value, but the value is the reference to the object.
+The method gets a copy of the reference, but it points to the same object.
+So modifying the contents of the object affects the original object, because both the original variable and the method parameter point to the same object in memory.
+
+Example:
+
+void modifyList(List<Integer> list) {
+    list.add(10);  // modifies the original list
+}
+
+List<Integer> myList = new ArrayList<>();
+modifyList(myList);
+System.out.println(myList); // prints [10]
+
+
+If you try to reassign the reference itself inside the method:
+
+void modifyList(List<Integer> list) {
+    list = new ArrayList<>();  // reassigning reference
+}
+
+
+The original variable still points to the old list → reassignment does not persist.
+
+3️⃣ Key difference
+Type	Passed as	Can method modify original?
+Primitive	Value	No
+Object	Reference (by value)	Yes, if modifying the object itself
+
+Rule of thumb:
+
+Primitives: method gets a copy of the value → changes don’t persist
+Objects/Non-Primitives: method gets a copy of the reference → changes to the object do persist

@@ -1,0 +1,498 @@
+📝 1. What is Prefix Sum?
+
+For an array nums[], the prefix sum at index i is the sum of all elements from the start up to index i:
+prefix[i]=nums[0]+nums[1]+…+nums[i]prefix[i] = nums[0] + nums[1] + … + nums[i]prefix[i]=nums[0]+nums[1]+…+nums[i]
+This idea lets you compute sums of subarrays quickly.
+
+Example:
+nums = [2, 1, 4, 3, 5]
+prefix = [2, 3, 7, 10, 15]
+Then sum[2..4] = prefix[4] - prefix[1] = 15 - 3 = 12
+________________________________________
+
+📝 2. When To Use Prefix Sum
+Look for these keywords or patterns in the question:
+•	“Find the sum of elements between indices L and R”
+•	“Multiple queries asking for subarray sums”
+•	“Left sum = right sum / balance index / equilibrium index”
+•	“Number of subarrays with sum k” (often prefix sum + HashMap)
+•	“Cumulative / running total”
+•	“Find maximum/minimum average or difference between left & right parts”
+If any of these appear → think Prefix Sum first.
+
+________________________________________
+
+📝 3. Variants of Prefix Sum
+            Variant	              |                    Use Case	                      |                Example Problems
+           1D Prefix Array	      |        Single array subarray sum queries	      |          LeetCode 303 (Range Sum Query)
+        Running Sum (O(1) space)  |	    One pass to find left/right sum property	  |            LeetCode 724 (Pivot Index)
+         HashMap + Prefix Sum	  |        Count subarrays with given sum	          |         LeetCode 560 (Subarray Sum Equals K)
+            2D Prefix Sum	      |            Fast queries in matrices	              |          LeetCode 304 (Range Sum Query 2D)
+________________________________________
+
+📝 4. Choosing Between Prefix Array vs Running Sum vs Trees
+                Situation	                     |                       Best Approach
+        Immutable array, many queries	         |       Build prefixSum[] once (O(n) build, O(1) query)
+    Single pass check (like pivot index)	     |               Running sum (O(1) extra space)
+     Need counts of subarrays with certain sum	 |                   Prefix sum + HashMap
+        Array updates between queries	         |       Fenwick Tree / Segment Tree (O(log n) per query/update)
+            2D Matrix	                         |                     2D Prefix sum table
+________________________________________
+
+📝 5. Space Optimization Trick
+When a question says:
+•	“Compute something with both prefixSum & postfixSum arrays”
+→ Often you can compute only one prefix sum on the fly:
+// Example: Pivot Index   //Optimal Approach - Running Prefix Sum + totalSum(Space optimized approach - SC- O(1), TC - O(n))
+int total = 0;
+for (int num : nums) total += num;
+
+int left = 0;
+for (int i = 0; i < nums.length; i++) {
+    int right = total - left - nums[i];
+    if (left == right) return i;
+    left += nums[i];
+}
+return -1;
+
+This uses running left sum and computes right sum on the fly → O(1) space.
+________________________________________
+📝 6. Core Code Templates
+
+🔹 (a) Standard Prefix Sum Array
+// Build prefix array
+int n = nums.length;
+int[] prefix = new int[n];
+prefix[0] = nums[0];
+for (int i = 1; i < n; i++) {
+    prefix[i] = prefix[i - 1] + nums[i];
+}
+
+// Sum of range [l, r]
+int sumRange(int l, int r) {
+    if (l == 0) return prefix[r];
+    return prefix[r] - prefix[l - 1];
+}
+Use for: multiple sum queries on immutable array.
+________________________________________
+
+🔹 (b) Running Sum (Space Optimized)
+int total = 0;
+for (int num : nums) total += num;
+
+int left = 0;
+for (int i = 0; i < nums.length; i++) {
+    int right = total - left - nums[i];
+    if (left == right) return i; // pivot
+    left += nums[i];
+}
+return -1;
+Use for: balance index, partition, single scan problems.
+________________________________________
+
+🔹 (c) Prefix Sum + HashMap (Counting Subarrays)
+// Count subarrays with sum k
+public int subarraySum(int[] nums, int k) {
+    Map<Integer, Integer> map = new HashMap<>();
+    map.put(0, 1); // base case
+    int sum = 0, count = 0;
+    for (int num : nums) {
+        sum += num;
+        if (map.containsKey(sum - k)) {
+            count += map.get(sum - k);
+        }
+        map.put(sum, map.getOrDefault(sum, 0) + 1);
+    }
+    return count;
+}
+Use for: subarray sums, especially when array has negatives (sliding window fails).
+________________________________________
+
+🔹 (d) 2D Prefix Sum Table
+// Build prefix table
+int m = matrix.length, n = matrix[0].length;
+int[][] prefix = new int[m + 1][n + 1];
+
+for (int i = 1; i <= m; i++) {
+    for (int j = 1; j <= n; j++) {
+        prefix[i][j] = matrix[i-1][j-1]
+            + prefix[i-1][j]
+            + prefix[i][j-1]
+            - prefix[i-1][j-1];
+    }
+}
+
+// Sum of rectangle (r1,c1) to (r2,c2)
+int sumRegion(int r1, int c1, int r2, int c2) {
+    return prefix[r2+1][c2+1] - prefix[r1][c2+1] - prefix[r2+1][c1] + prefix[r1][c1];
+}
+Use for: fast matrix subregion sum queries.
+________________________________________
+
+📝 7. Common Interview Problems to Practice
+Problem	Link
+Pivot Index	LeetCode 724
+Range Sum Query (Immutable)	LeetCode 303
+Subarray Sum Equals K	LeetCode 560
+Minimum Average Difference	LeetCode 2256
+Find Pivot Integer	LeetCode 2485
+Range Sum Query 2D	LeetCode 304
+________________________________________
+
+📝 8. Quick Decision Flow
+1.	Multiple range-sum queries on immutable array?
+→ Prefix sum array.
+2.	Single scan problem about balance/partition?
+→ Running sum + total.
+3.	Count subarrays with given sum?
+→ Prefix sum + HashMap.
+4.	Array updates allowed?
+→ Fenwick Tree / Segment Tree.
+5.	2D matrix sum queries?
+→ 2D prefix sum table.
+________________________________________
+
+✅ Key Takeaways
+•	Prefix sum = precomputed cumulative sum.
+•	Many “range sum” problems reduce from O(n) per query → O(1) per query.
+•	Often you can compute one side on the fly to save space.
+•	If updates allowed, prefix sum no longer works → use Fenwick/Segment tree.
+•	Prefix sum ideas extend to hash maps (counting subarrays) and 2D grids.
+
+
+
+Here’s a solid way to handle it when you see a “prefix sum” style question:
+________________________________________
+📝 1. Recognize the pattern first
+As soon as you see:
+•	“sum of subarray / range”
+•	“split / pivot / equal sums on both sides”
+•	“prefix sum & suffix sum mentioned explicitly”
+Think: prefix sums.
+________________________________________
+📝 2. Say out loud your baseline plan
+Start with the straightforward approach:
+“We could precompute a prefix sum array and (if needed) a suffix sum array, then use them to answer queries or check conditions in O(1).”
+This shows you know the standard technique.
+________________________________________
+📝 3. Then immediately propose the optimization
+After you’ve laid out the basic plan, say:
+“But since we only need the running sum on one side and can compute the other side from total sum, we can optimize space to O(1) by maintaining a running prefix sum and computing the right sum on the fly.”
+Now you look like someone who starts simple and then improves.
+________________________________________
+📝 4. Implement the optimized version
+Then code the running prefix sum + totalSum approach directly.
+________________________________________
+📝 5. Explain while coding
+“At each step I maintain leftSum.
+RightSum = totalSum - leftSum (or minus nums[i] depending on pivot definition).
+Compare and decide.”
+________________________________________
+🚀 Why this works in interviews
+•	Shows you recognize patterns (prefix sums).
+•	Shows you start with a correct baseline.
+•	Shows you can optimize intelligently (space from O(n) to O(1)).
+•	Shows you can explain trade-offs clearly.
+________________________________________
+Would you like me to give you a small decision tree (like a 5-second mental checklist) you can run through in an interview to decide whether to build full prefix arrays or use the running-sum optimization? (It’s something many top coders memorize.)
+You said:
+yes
+ChatGPT said:
+Perfect — here’s a quick decision tree / mental checklist you can run in an interview when you see a prefix-sum-like question:
+________________________________________
+🧠 Prefix Sum Decision Tree (5-Second Checklist)
+1️⃣ What is being asked?
+•	Sum/range queries?
+•	Split into equal parts / pivot / balance?
+•	Count of something cumulative?
+If yes → Prefix sums likely help.
+________________________________________
+2️⃣ Do you have multiple queries on the same array?
+•	YES → Build a prefixSum array once.
+o	O(n) preprocessing, O(1) per query.
+o	Space O(n).
+o	Good for: Range Sum Query, Number of subarrays with sum X, 2D prefix sum problems.
+•	NO (single pass or one query) → Running sum is usually enough.
+o	Space O(1).
+o	Good for: Pivot index, check if array can be split into equal halves, max subarray problems.
+________________________________________
+3️⃣ Do you need prefix & suffix values at the same time?
+•	YES but only one query / one pass →
+o	Use totalSum + running prefixSum to derive suffix on the fly. (Space O(1)).
+o	E.g. pivot index, can partition into equal sums.
+•	YES and you have many queries (random indices) →
+o	Precompute both prefix & suffix arrays. (Space O(n)).
+o	E.g. range queries from both ends.
+________________________________________
+4️⃣ Are you dealing with multi-dimensional data (grid/matrix)?
+•	Usually always precompute prefix sum arrays (2D prefix sum).
+•	Running sum optimization works only for 1D sequential scanning.
+________________________________________
+5️⃣ Watch for off-by-one / index shifts
+•	sumRange(x, y) = prefix[y] − prefix[x−1]
+•	Running sum order matters (like pivot vs equal-partition difference).
+________________________________________
+🔑 TL;DR Table
+            Scenario	                            Best Approach
+Many range-sum queries on same array	        Precompute prefixSum array
+    Single pass / one-time check	            Running prefixSum + totalSum
+    Need suffix too but only once	            totalSum − running prefixSum
+     Need suffix for many queries	              Build suffix array also
+2D grid problems	Always precompute 2D prefix sums
+________________________________________
+📝 Interview Script Example
+“We can solve this using a prefix sum array (O(n) precompute, O(1) per query).
+However, since we only need to scan once / no multiple queries, we can optimize space to O(1) by keeping a running prefix sum and deriving the suffix sum from total sum on the fly.”
+This covers recognition + baseline + optimization in under 10 seconds — interviewers love it.
+
+
+
+
+IF IN ANY QUESTION, WE HAVE TO CALCULATE SUM IN A RANGE;
+
+
+LeetCode: 303. Range Sum Query - Immutable
+
+Given an integer array nums, handle multiple queries of the following type:
+
+
+	Calculate the sum of the elements of nums between indices left and right inclusive where left <= right.
+
+
+Implement the NumArray class:
+
+
+	NumArray(int[] nums) Initializes the object with the integer array nums.
+	int sumRange(int left, int right) Returns the sum of the elements of nums between indices left and right inclusive (i.e. nums[left] + nums[left + 1] + ... + nums[right]).
+
+
+ 
+Example 1:
+
+Input
+["NumArray", "sumRange", "sumRange", "sumRange"]
+[[[-2, 0, 3, -5, 2, -1]], [0, 2], [2, 5], [0, 5]]
+Output
+[null, 1, -1, -3]
+
+Explanation
+NumArray numArray = new NumArray([-2, 0, 3, -5, 2, -1]);
+numArray.sumRange(0, 2); // return (-2) + 0 + 3 = 1
+numArray.sumRange(2, 5); // return 3 + (-5) + 2 + (-1) = -1
+numArray.sumRange(0, 5); // return (-2) + 0 + 3 + (-5) + 2 + (-1) = -3
+
+
+ 
+Constraints:
+
+
+	1 <= nums.length <= 104
+	-105 <= nums[i] <= 105
+	0 <= left <= right < nums.length
+	At most 104 calls will be made to sumRange.
+
+
+Code:
+
+/*
+Optimal Approach: Prefix Sum
+As we can see that,
+              0  1  2  3  4
+if array is : 2  1  4  3  5
+prefixSum   : 2  3  7  10 15
+
+so, we we want sum in range [2, 4], so which would be  4 + 3 + 5 = 12
+and we can calculate this using in mathmatical way using prefixSum as  prefixSum[4] - prefixSum[1] = 15 - 3 = 12
+
+As in mathematics, if we have to calculate the sum from x to y then we calculate sum till y and sum till x and do sum till y - sum till x
+
+So, here also, to get sumRange [x, y] = prefixSum[y] - prefixSum[x-1]    //AS BOTH x and y are included so we subtract (x-1)th sum for y sum
+*/
+
+class NumArray {
+
+    private int[] prefixSum;        //declaring prefixSum array as global like a field in class, so that it can be accessed in all the methods of the class
+
+    public NumArray(int[] nums) {
+        int n = nums.length;
+        //initializing prefixSum array
+        prefixSum = new int[n];
+        prefixSum[0] = nums[0];     //as 0th index element is same in prefixSum
+        for(int i = 1; i < n; i++)
+        {
+            prefixSum[i] = prefixSum[i-1] + nums[i];
+        }
+    }
+
+    public int sumRange(int left, int right) {
+        if(left == 0) return prefixSum[right];
+        return prefixSum[right] - prefixSum[left - 1];
+    }
+}
+
+/**
+ * Your NumArray object will be instantiated and called as such:
+ * NumArray obj = new NumArray(nums);
+ * int param_1 = obj.sumRange(left,right);
+ */
+
+
+----------------------------------------------------------------------------------------------
+
+
+ 🔹 The next Problem Belongs To:
+
+ Array Prefix Sum Pattern
+ Cumulative Sum / Running Sum
+ Left–Right Partition Pattern
+
+
+ LeetCode: 724. Find Pivot Index
+
+ Given an array of integers nums, calculate the pivot index of this array.
+
+ The pivot index is the index where the sum of all the numbers strictly to the left of the index is equal to the sum of all the numbers strictly to the index's right.
+
+ If the index is on the left edge of the array, then the left sum is 0 because there are no elements to the left. This also applies to the right edge of the array.
+
+ Return the leftmost pivot index. If no such index exists, return -1.
+
+  
+ Example 1:
+
+ Input: nums = [1,7,3,6,5,6]
+ Output: 3
+ Explanation:
+ The pivot index is 3.
+ Left sum = nums[0] + nums[1] + nums[2] = 1 + 7 + 3 = 11
+ Right sum = nums[4] + nums[5] = 5 + 6 = 11
+
+
+ Example 2:
+
+ Input: nums = [1,2,3]
+ Output: -1
+ Explanation:
+ There is no index that satisfies the conditions in the problem statement.
+
+ Example 3:
+
+ Input: nums = [2,1,-1]
+ Output: 0
+ Explanation:
+ The pivot index is 0.
+ Left sum = 0 (no elements to the left of index 0)
+ Right sum = nums[1] + nums[2] = 1 + -1 = 0
+
+
+  
+ Constraints:
+
+
+ 	1 <= nums.length <= 104
+ 	-1000 <= nums[i] <= 1000
+
+
+  
+ Note: This question is the same as 1991: https://leetcode.com/problems/find-the-middle-index-in-array/
+
+
+ Code:
+
+
+ /*
+ Approach: Prefix Sum and Postfix Sum array
+ As if for any index, its prefixSum value and postfixSum values are equal, means sum of all values on its left is equal so sum of all values on its right
+
+              0  1  2   3   4   5
+ array:       1  7  3   6   5   6
+ prefixSum:   1  8  11  17  21  27
+ postfixSum:  29 28 21  17  11   6
+
+ As we can see at, at index 3, both prefixSum = postfixSum = 17, so it is pivot index
+
+ -- This Problem Belongs To:
+ Array Prefix Sum Pattern
+ Cumulative Sum / Running Sum
+ Left–Right Partition Pattern
+
+ */
+
+ class Solution {
+     public int pivotIndex(int[] nums) {
+         int n = nums.length;
+         int[] prefixSum = new int[n];
+         int[] postfixSum = new int[n];
+
+         //prefixSum calculation
+         prefixSum[0] = nums[0];     //prefix sum of 0th index is same as it is
+         //now calculating prefix sum of 1st to last index
+         for(int i = 1; i < n; i++)
+         {
+             prefixSum[i] = prefixSum[i-1] + nums[i];
+         }
+
+         //postfixSum calculation
+         postfixSum[n-1] = nums[n-1];        //as postfix sum of last index is same as it is
+         //now calculating postfix sum of 2nd last to 0th index
+         for(int i = n-2; i >= 0; i--)
+         {
+             postfixSum[i] = postfixSum[i+1] + nums[i];
+         }
+
+
+         //now we compare each index value of both postfixSum and prefixSum, the index where both of them are equal, will be pivot index
+         for(int i = 0; i < n; i++)
+         {
+             if(prefixSum[i] == postfixSum[i])
+             {
+                 return i;
+             }
+         }
+         return -1;
+     }
+ }
+
+
+ /*
+ -- Optimized Java Solution:
+
+ class Solution {
+     public int pivotIndex(int[] nums) {
+         int totalSum = 0;
+         for (int num : nums) {
+             totalSum += num;  // total sum of array
+         }
+
+         int leftSum = 0;
+         for (int i = 0; i < nums.length; i++) {
+             int rightSum = totalSum - nums[i] - leftSum;
+             if (leftSum == rightSum) {
+                 return i;  // pivot index found
+             }
+             leftSum += nums[i];
+         }
+         return -1; // no pivot index
+     }
+ }
+
+ -- Complexities
+
+ Time: O(n)
+ Space: O(1) extra space (only a few variables)
+
+ -- Why This is Preferred in Interviews
+
+ Shows you can optimize space without changing time complexity.
+ Less memory allocation → faster and cleaner.
+ This is exactly the approach most interviewers expect for this problem.
+ */
+
+
+
+ ---------------------------------------------------------------------------------------
+
+
+
+
+

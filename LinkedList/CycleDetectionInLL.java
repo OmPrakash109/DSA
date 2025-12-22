@@ -18,7 +18,7 @@ public class CycleDetectionInLL
         int pos = sc.nextInt();
         ll.formCycle(pos);
 
-        boolean result = ll.hasCycle(ll.head);
+        boolean result = ll.hasCycle(ll.head);          //the method returns a boolean value so we are storing in a variable of type 'boolean'
         System.out.println(result ? "Cyle Present" : "Cycle not present");
     }
 }
@@ -74,15 +74,16 @@ class LinkedList4
 
     boolean hasCycle(Node head)
     {
-        Node slow = head;
+        Node slow = head;       //both slow and fast pointer, initially points to head node
         Node fast = head;
 
-        while(fast != null && fast.next != null) // here the priority matters in this AND(&&) operator, as for odd number of nodes, if we first check fast.next = null, it will throw error
+        while(fast != null && fast.next != null) // Always check fast != null before fast.next != null to avoid NullPointerException.
+                                                // If fast is null, and you try to access fast.next, it will cause an error. This order ensures safe traversal, especially for lists with odd node counts.
         {
-            slow = slow.next;
-            fast = fast.next.next;  //we're giving 1 head start to fast pointer
+            slow = slow.next;           //slow pointer moves by 1 step
+            fast = fast.next.next;      //fast pointer moves by 2 steps
 
-            if(slow == fast)
+            if(slow == fast)            //if both met/become equal/points to same reference, means there is a cycle, so return true, else we return false at last
             {
                 return true;
             }

@@ -7,10 +7,45 @@ Optimization of recursion.
 
 Both definitions are important as some problems are solved using 1st def and some are solved using 2nd def.
 
-Two types:
-1. Bottom-up/Tabulation  (TB)
-2. Top-down/Memoization  (MT)
+------------------------------------
 
+Two types of DP : (assume Recursion Tree like The biggest problem/main problem is at top and as we go down, size of subproblem reduces)
+
+1. Memoization - Top-down approach (MT) - Recursive approach:
+We start from BIGGEST problem/main given problem (that is at top) and recursively divide the problem into smaller sub-problems until we reach the base cases (smallest sub-problems) and then we find the solution of these smaller subproblems and combine them to find the problem of the given problem.
+
+Approach Type: Recursive (Top-Down)
+Uses: Recursion + Caching (usually with a dp array or hashmap)
+
+Time Complexity:
+🕒 O(n) (for problems like Fibonacci) — because each subproblem is solved only once.
+(General formula: O(number_of_states × transition_time))
+It is efficient in terms of Time Complexity which brings down Exponential time complexity of normal Recursion(2^n) to Linear Time Complexity (n)
+
+Space Complexity:
+💾 O(n) for dp array + O(n) for recursion call stack = O(2n) ≈ O(n)
+
+Note: Reduces exponential recursion (e.g., O(2^n)) to linear or polynomial time.
+
+--------------------------
+
+2. Tabulation - Bottom-up approach  (TB) - Iterative approach:
+We start from smallest problem and iteratively build up their solutions to find the solution of the bigger subproblems and ultimately the biggest problem which is the given problem.
+
+Approach Type: Iterative (Bottom-Up)
+Uses: Loops + dp array (no recursion)
+
+Time Complexity:
+🕒 O(n) (or same as memoization for that problem) is efficient as it also brings down TC from exponential 2^n to linear n.
+
+Space Complexity:
+💾 O(n) for dp array (no recursion stack space)
+It is more efficient than Memoization in terms of space complexity as it doesn't use Recursion so it doesn't take up stack space
+
+Optimization: Can often be reduced to O(1) space using only a few variables (Space Optimization technique).
+Note: More space-efficient than Memoization since it avoids recursion and call stack overhead.
+
+----------------------------
 
 Dynamic programming is a computer programming technquire
 

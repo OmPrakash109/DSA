@@ -78,7 +78,7 @@ class LinkedList11
         }
 
         /*
-        * This is standard in-place reversal of k nddes.
+        * This is standard in-place reversal of k nodes.
         * At the end of the loop:
         * prev - new head of the reversed group
         * curr - points to the start of the next group
@@ -100,7 +100,7 @@ class LinkedList11
         * If not, just connect the leftover nodes as-is(head.next = curr).
         * */
 
-        return prev;    //'prev' is not the new head of the reversed group (becuase reversal  flips everything)
+        return prev;    //'prev' is now the new head of the reversed group (becuase reversal  flips everything)
 
     }
 
@@ -119,5 +119,6 @@ class LinkedList11
 
     /*
     * Checking if there are at least 'k' nodes starting from 'curr'.
-    * Used before reversing the next group, to make sure it's safe*/
+    * Used before reversing the next group, to make sure it's safe
+    * */
 }

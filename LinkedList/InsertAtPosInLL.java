@@ -6,7 +6,7 @@ public class InsertAtPosInLL
 {
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
-        LinkedList1 ll = new LinkedList1();
+        LinkedList1 ll = new LinkedList1();     //Instantiating the LL class to use its methods
         int n = sc.nextInt();
         for(int i = 0; i < n; i++)
         {
@@ -88,14 +88,14 @@ class LinkedList1
         {
             System.out.println("Invalid Position");
         }
-        if(pos == 1)
+        if(pos == 1)        //if it is 0-based ll, then first node will be at 0th position
         {
             insertAtHead(value);
             return;
         }
 
         Node newNode = new Node(value);
-        int n = 1;
+        int n = 1;      //if it is 0-based ll, then n will start from 0
         Node temp = head;
         while(n != pos-1 && temp != null)       //IMPORTANT TO CHECK 'temp != null' TO HANDLE CASES WHEN THE POSITION IS OUT OF THE BOUNDS.
         {
@@ -103,7 +103,9 @@ class LinkedList1
             n++;
         }
 
-        if(temp == null)
+        //if temp becomes null, means we reached out of list while searching for 'pos', so it is not there in the cll
+        //also if temp.next == null, means 'pos - 1' is last node, so pos is out of bounds in this case as well.
+        if(temp == null || temp.next == null)
         {
             System.out.println("Position is out of bounds.");
             return;

@@ -1,0 +1,258 @@
+Sliding Window – Complete Guide
+Sliding Window is a technique used for problems on subarrays or substrings where we want to find something (sum, max/min, length, count) over a contiguous segment of an array/string.
+________________________________________
+1️⃣ Sliding Window Intuition
+1.	Fixed-size sliding window:
+o	Window length k is constant.
+o	Example: "Maximum sum of subarray of size k."
+o	Move the window forward by removing the first element (left) and adding the new element (right).
+2.	Dynamic-size sliding window:
+o	Window length is not fixed; it changes depending on problem constraints.
+o	Example: "Longest substring without repeating characters."
+o	You expand the window with right++ and shrink with left++ based on some condition (duplicate, invalid character, sum limit, etc.)
+
+Rule of thumb:
+•	Use sliding window when you need to process contiguous elements efficiently (without recomputing everything for each subarray/substring).
+•	Avoid sliding window if the problem allows skipping elements or non-contiguous subarrays (then maybe DP or two-pointer is better).
+________________________________________
+2️⃣ Typical Sliding Window Implementation
+A. Without Set/Map (fixed-size, sum/length problems)
+// Example: Maximum sum of subarray of size k
+public int maxSumSubarraySizeK(int[] nums, int k) {
+    int n = nums.length;
+    int currSum = 0, maxSum = 0;
+
+    // first window of size k
+    for (int i = 0; i < k; i++) {
+        currSum += nums[i];
+    }
+    maxSum = currSum;
+
+    // slide the window
+    for (int i = k; i < n; i++) {
+        currSum += nums[i] - nums[i - k]; // add new element, remove leftmost
+        maxSum = Math.max(maxSum, currSum);
+    }
+    return maxSum;
+}
+✅ Key points:
+•	Fixed window size → no need for Set.
+•	Only two operations per iteration → O(n).
+•	currSum tracks the sum for the current window.
+________________________________________
+B. With Set/Map (dynamic-size, uniqueness/frequency problems)
+// Example: Longest substring without repeating characters
+public int lengthOfLongestSubstring(String s) {
+    int n = s.length();
+    Set<Character> set = new HashSet<>();
+    int left = 0, maxLen = 0;
+
+    for (int right = 0; right < n; right++) {
+        while (set.contains(s.charAt(right))) { // shrink window until no duplicate
+            set.remove(s.charAt(left));
+            left++;
+        }
+        set.add(s.charAt(right));
+        maxLen = Math.max(maxLen, right - left + 1);
+    }
+    return maxLen;
+}
+✅ Key points:
+•	Dynamic window → left moves to remove duplicates.
+•	Set keeps track of current window elements.
+•	Frequency-based problems → use Map instead of Set.
+________________________________________
+C. When to use Set/Map
+Problem type	Use Set	Use Map
+Distinct elements constraint	✅	❌
+Count frequency of elements	❌	✅
+Just sum/length	❌	❌
+Example:
+•	Maximum sum of distinct elements in window → Set
+•	Longest substring with at most k distinct characters → Map (stores counts)
+•	Maximum sum of subarray of size k → neither
+
+
+/*
+========================
+Sliding Window Trap – When Not to Use It
+========================
+
+1. Problem Pattern:
+
+- The question mentions "subarray" or "substring", so it feels like a sliding window problem.
+- Examples:
+    • Count of subarrays with sum = k (Binary or general arrays)
+    • Count of subarrays with exactly K 1s
+    • Number of subarrays with certain property that can start anywhere in the window
+- Key clue: "count all possible subarrays", not "maximum sum/length" or "minimum length".
+
+
+2️. Why Typical Sliding Window Fails:
+
+- Standard sliding window (fixed or dynamic) maintains **only one window at a time**.
+- Works well for:
+    • Max/min sum
+    • Max/min length
+    • Longest substring/array with constraints
+- Fails when:
+    • Multiple valid start positions exist for same end index
+    • You need **all subarrays**, not just one for max/min
+- Example: LeetCode 930
+    nums = [1,0,1,0,1], goal = 2
+    Valid subarrays ending at index 4:
+        [1,0,1], [0,1,0,1], [1,0,1,0,1]
+    One-window approach counts only one → incorrect.
+
+
+3️. Correct Approach:
+
+- Use **Prefix Sum + HashMap**:
+    • Key idea: sum of subarray = prefixSum[right] - prefixSum[left]
+    • Keep a map of {prefixSum -> frequency}
+    • For current prefix sum, check if (prefixSum - goal) exists in map
+    • If yes, increment count by its frequency
+- Complexity:
+    • TC: O(n)
+    • SC: O(n) (for map)
+- Works for:
+    • Counting subarrays with sum = k
+    • Binary arrays with sum = goal
+    • Other similar subarray counting problems
+
+
+4️. Java Template for Count-of-Subarrays Problems:
+
+int countSubarraysWithSum(int[] nums, int goal){
+    Map<Integer,Integer> prefixCount = new HashMap<>();
+    prefixCount.put(0,1); // empty prefix
+    int sum=0, count=0;
+    for(int num : nums){
+        sum += num;
+        count += prefixCount.getOrDefault(sum-goal,0);
+        prefixCount.put(sum, prefixCount.getOrDefault(sum,0)+1);
+    }
+    return count;
+}
+
+
+5️. Interview Tip:
+
+- If the problem says **“count all subarrays/substrings”** → think **prefix sum / hashmap**, not sliding window.
+- Sliding window = usually used for:
+    • Max / Min sum/length
+    • Longest substring / array with constraints
+    • Windows with distinct elements or limited frequency
+- Always check: “Do we need multiple starting positions for same end index?” → If yes, sliding window might fail.
+
+*/
+
+
+________________________________________
+3️⃣ Common Sliding Window Problems (Interview Essentials)
+Here’s a curated list with types, intuition, hints, and Java code.
+________________________________________
+A. Fixed-size sliding window
+1. Maximum sum of subarray of size k
+•	Use case: Sum over a window of size k.
+•	Type: Fixed-size
+•	Hint: Sliding window formula: currSum += nums[right] - nums[right - k]
+int maxSumSubarraySizeK(int[] nums, int k) {
+    int currSum = 0, maxSum = 0;
+    for (int i = 0; i < k; i++) currSum += nums[i];
+    maxSum = currSum;
+    for (int i = k; i < nums.length; i++) {
+        currSum += nums[i] - nums[i - k];
+        maxSum = Math.max(maxSum, currSum);
+    }
+    return maxSum;
+}
+________________________________________
+2. Maximum average subarray of size k
+•	Intuition: Same as max sum, divide by k at the end.
+________________________________________
+B. Dynamic-size sliding window
+1. Longest substring without repeating characters
+•	Type: Dynamic
+•	Use: Set to check duplicates
+•	Hint: Shrink window from left until duplicate removed
+2. Maximum sum of distinct subarray of size k (your LeetCode 2461)
+•	Type: Dynamic sliding window (even though window “wants” to be size k, duplicates force it to shrink)
+•	Use: Set to remove duplicates
+•	Hint:
+1.	Shrink left until duplicate gone
+2.	Add current element
+3.	Shrink left if window size > k
+4.	Update maxSum if window size == k
+long maximumSubarraySum(int[] nums, int k) {
+    Set<Integer> set = new HashSet<>();
+    long currSum = 0, maxSum = 0;
+    int left = 0;
+    for (int right = 0; right < nums.length; right++) {
+        while (set.contains(nums[right])) {
+            currSum -= nums[left];
+            set.remove(nums[left]);
+            left++;
+        }
+        currSum += nums[right];
+        set.add(nums[right]);
+        while (right - left + 1 > k) {
+            currSum -= nums[left];
+            set.remove(nums[left]);
+            left++;
+        }
+        if (right - left + 1 == k) {
+            maxSum = Math.max(maxSum, currSum);
+        }
+    }
+    return maxSum;
+}
+________________________________________
+3. Longest substring with at most k distinct characters
+•	Use Map to store counts
+•	Shrink left if distinct count > k
+________________________________________
+C. Sliding Window + HashMap Frequency (bonus)
+Example: Longest substring with at most k repeating characters
+•	Hint: Use Map to count frequency
+•	Shrink left when frequency violates condition
+________________________________________
+4️⃣ General Sliding Window Template (Java)
+int left = 0;
+Set<Integer> set = new HashSet(); // or Map<Character,Integer> for frequency
+
+for (int right = 0; right < n; right++) {
+    // 1. Expand window by including nums[right] or s.charAt(right)
+
+    // 2. Shrink window based on problem constraint
+    while (constraint violated) {
+        // remove element at nums[left]/s.charAt(left)
+        left++;
+    }
+
+    // 3. Update answer (maxSum, maxLen, etc.)
+}
+•	Key: Only expand right one step at a time
+•	Key: Shrink left dynamically if constraint is violated
+•	Key: Maintain a data structure (Set/Map) if needed
+________________________________________
+5️⃣ Time & Space Complexity
+•	Time:
+o	O(n) — each element added/removed at most once
+o	O(n * log n) — only if using TreeSet or sorted structure
+•	Space:
+o	O(k) — if window has at most k elements in Set/Map
+o	O(1) — if just sum/length
+Common pitfalls:
+•	Not shrinking left pointer correctly → duplicates remain → wrong answer
+•	Forgetting to update currSum or Map → window and data structure mismatch
+•	Overflow of sum → use long if elements are large
+________________________________________
+✅ 6️⃣ Key Interview Tips
+1.	Always clarify: window size fixed or dynamic?
+2.	Always ask: do we care about duplicates or frequency? → determines Set/Map usage
+3.	Always explain sliding window intuition: avoid recalculating sums for each subarray
+4.	Dry run small example to check left/right pointer movement
+5.	For OA: concise variable names are better (left, right, currSum, maxSum)
+6.	For interview: explain your choice of Set/Map vs plain variables
+

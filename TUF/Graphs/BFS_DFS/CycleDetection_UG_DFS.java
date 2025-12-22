@@ -57,17 +57,17 @@ public class CycleDetection_UG_DFS
     }
 
     //main DFS login in detectCycle() method
-    public static boolean detectCycle(int startNode, int parentNode, List<List<Integer>> graph, boolean[] vis)
+    public static boolean detectCycle(int currNode, int parentNode, List<List<Integer>> graph, boolean[] vis)
     {
-        vis[startNode] = true;      //first things in any DFS call, to mark dfs calling node as visited (like first things in temple to ring the temple bell)
+        vis[currNode] = true;      //first things in any DFS call, to mark dfs calling node as visited (like first things in temple to ring the temple bell)
 
-        //traversing the neighbours of current startNode
-        for(int nbr : graph.get(startNode))
+        //traversing the neighbours of current currNode
+        for(int nbr : graph.get(currNode))
         {
             if(!vis[nbr])
             {
-                if(detectCycle(nbr, startNode, graph, vis))         //KEY DIFFERENCE from BFS - as DFS is recursive algo, so for each nbr call, we must return its outcome
-                {                                                        //current startNode is parent for its neighbours, as any node is parent for its neighbours
+                if(detectCycle(nbr, currNode, graph, vis))         //KEY DIFFERENCE from BFS - as DFS is recursive algo, so for each nbr call, we must return its outcome
+                {                                                        //current currNode is parent for its neighbours, as any node is parent for its neighbours
                     return true;
                 }
             }

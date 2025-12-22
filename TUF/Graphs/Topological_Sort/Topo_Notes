@@ -1,8 +1,16 @@
 Topological Sort:
-- linear ordering of vertices such that if there is an edge from u to v, u appears before v in that ordering.
+- linear ordering of vertices such that if there is a directed edge from u to v, u appears before v in that ordering.
 - only valid on DAG (Directed Acyclic Graph)
         - not on undirected as if it is undirected then the condition of 'u appears before v' can't be satisfied.
         - not on cyclic as if it is cycle then also the condition of 'u appears before v' can't be satisfied.
+
+Topological Sort using DFS ----------------
+
+- Everything same as normal DFS(considering multiple components), just we use a Stack to get the ordering (Stack stores the topo order in reverse), and at end of dfs() method (last line), we add the current node to Stack, before leaving current dfs call.
+- Adding at last of dfs() means, when we go out of current dfs() call, control goes to dfs call of it's parent node, so essentially we are backtracking.
+- So before backtracking(going back from current node to its calling node), we add the current node to Stack, in that way it gets stored in Reverse topological order.
+- Once all nodes are visited, we transfer all the vertices from Stack to an int Array and return it. (It gets stored in correct topo order as stack stores data in LIFO way).
+
 e.g.
 vertices:
 5 -> 0
@@ -17,17 +25,29 @@ possible topo sort:
 or
 4 5 2 3 1 0
 
-Topological Sort using DFS ----------------
-- Everything same as normal DFS(considering multiple components), just we use a Stack to get the ordering (Stack stores the topo order in reverse), and at end of dfs() method (last line), we add the current node to Stack, before leaving current dfs call.
-- Adding at last of dfs() means, when we go out of current dfs() call, control goes to dfs call of it's parent node, so essentially we are backtracking.
-- So before backtracking(going back from current node to its calling node), we add the current node to Stack, in that way it gets stored in Reverse topological order.
-- Once all nodes are visited, we transfer all the vertices from Stack to an int Array and return it. (It gets stored in correct topo order as stack stores data in LIFO way).
+If 1-based graph:
+Input:
+6 6
+6 1
+5 1
+6 3
+3 4
+4 2
+5 2
+Output:
+[6, 5, 3, 4, 2, 1]
 
-TC - O(N+E) - normal time complexity of DFS for directed graph
+Topological Sort order is different for DFS implementation and BFS implementation(Kahn's algo) Because DFS depends on the recursion path and adjacency traversal order,
+while BFS (Kahn’s Algorithm) processes nodes based on current indegree-0 vertices in queue order—so different processing sequences naturally yield different but valid topological orders.
+
+TC - O(N+E) or O(V+E) - normal time complexity of DFS for directed graph
 SC - O(N) + O(N) = O(N)
 
 
+
 Topological Sort using BFS (Kahn's Algorithm)-----------------
+TBKI - Topological-BFS-Kahn's-Indegree
+
 - Slightly modified version of normal BFS   |  Use indegree, which is number of incoming edges to a node.   | Instead of visited array concept and for adding nbr edge to Queue, we don't check if its visited but whether its indegree is 0 or not.
 - We use Indegree array - which stores the number of incoming edges to each node node.
 
@@ -39,6 +59,22 @@ Topological Sort using BFS (Kahn's Algorithm)-----------------
 - We can find indegree in the beginning by traversing each node(outer loop) and their nbrs(inner for-each loop) and for each nbr, we increase their indegree by 1.
    This is because, if there is an edge towards neighbours means it is an incoming edge to nbr, so it will count in indegree of that nbr.
 
+e.g. for 0-based graph.
+Input:
+6 6
+5 0
+4 0
+5 2
+2 3
+3 1
+4 1
+Output:
+[4, 5, 0, 2, 3, 1]
 
+Topological Sort order is different for DFS implementation and BFS implementation(Kahn's algo) Because DFS depends on the recursion path and adjacency traversal order,
+while BFS (Kahn’s Algorithm) processes nodes based on current indegree-0 vertices in queue order—so different processing sequences naturally yield different but valid topological orders.
+
+TC - O(N+E) or O(V+E) - usual BFS time complexity for Directed graph
+SC - O(N) + O(N) + (N) = O(N)
 
 

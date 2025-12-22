@@ -6,6 +6,14 @@ Topological Sort:
 - only valid on DAG (Directed Acyclic Graph)
         - not on undirected as if it is undirected then the condition of 'u appears before v' can't be satisfied.
         - not on cyclic as if it is cycle then also the condition of 'u appears before v' can't be satisfied.
+
+Topological Sort using DFS ----------------
+
+- Everything same as normal DFS(considering multiple components), just we use a Stack to get the ordering (Stack stores the topo order in reverse), and at end of dfs() method (last line), we add the current node to Stack, before leaving current dfs call.
+- Adding at last of dfs() means, when we go out of current dfs() call, control goes to dfs call of it's parent node, so essentially we are backtracking.
+- So before backtracking(going back from current node to its calling node), we add the current node to Stack, in that way it gets stored in Reverse topological order.
+- Once all nodes are visited, we transfer all the vertices from Stack to an int Array and return it. (It gets stored in correct topo order as stack stores data in LIFO way).
+
 e.g.
 vertices:
 5 -> 0
@@ -20,13 +28,22 @@ possible topo sort:
 or
 4 5 2 3 1 0
 
-Topological Sort using DFS ---------------
-- Everything same as normal DFS(considering multiple components), just we use a Stack to get the ordering (Stack stores the topo order in reverse), and at end of dfs() method (last line), we add the current node to Stack, before leaving current dfs call.
-- Adding at last of dfs() means, when we go out of current dfs() call, control goes to dfs call of it's parent node, so essentially we are backtracking.
-- So before backtracking(going back from current node to its calling node), we add the current node to Stack, in that way it gets stored in Reverse topological order.
-- Once all nodes are visited, we transfer all the vertices from Stack to an int Array and return it. (It gets stored in correct topo order as stack stores data in LIFO way).
+If 1-based graph:
+Input:
+6 6
+6 1
+5 1
+6 3
+3 4
+4 2
+5 2
+Output:
+[6, 5, 3, 4, 2, 1]
 
-TC - O(N+E) - normal time complexity of DFS for directed graph
+Topological Sort order is different for DFS implementation and BFS implementation(Kahn's algo) Because DFS depends on the recursion path and adjacency traversal order,
+while BFS (Kahn’s Algorithm) processes nodes based on current indegree-0 vertices in queue order—so different processing sequences naturally yield different but valid topological orders.
+
+TC - O(N+E) or O(V+E)  - normal time complexity of DFS for directed graph
 SC - O(N) + O(N) = O(N)
 */
 
@@ -54,11 +71,11 @@ public class TopologicalSort_DFS
             graph.get(u).add(v);        //since it is directed graph, so we add edge only one way
         }
 
-        int[] topoSort = printTopologicalSort(graph);
+        int[] topoSort = getTopologicalSortUsingDFS(graph);
         System.out.println(Arrays.toString(topoSort));
     }
 
-    public static int[] printTopologicalSort(List<List<Integer>> graph)
+    public static int[] getTopologicalSortUsingDFS(List<List<Integer>> graph)
     {
         int graphSize = graph.size();       //AS IT IS 1-BASED GRAPH, AND WE ARE NOT GIVEN NUMBER OF VERTICES IN PARAMETER, SO THIS SIZE OF GRAPH MEANS 1 MORE THAN NUMBER OF VERTICES;
         int V = graphSize - 1;              //number of vertices is 1 less than graph size for 1-based graph

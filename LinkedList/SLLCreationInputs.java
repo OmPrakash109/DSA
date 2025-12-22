@@ -6,7 +6,7 @@ public class SLLCreationInputs
     public static void main(String[] args)
     {
         Scanner sc =  new Scanner(System.in);
-        LinkedListt ll = new LinkedListt();
+        LinkedListt ll = new LinkedListt();     //Instantiating the LL class to use its methods
 
 //        //Input Type - 1 --> 2 5 1 6 -1
 //        int val;
